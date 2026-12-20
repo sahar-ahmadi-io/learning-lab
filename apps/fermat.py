@@ -15,27 +15,53 @@ def _():
 @app.cell
 def _(mo):
     mo.md(r"""
-    # Fermat's principle and the calculus of variations
+        # Fermat's principle and the calculus of variations
 
-    **Fermat's principle:** light travelling from A to B takes the path that makes
-    the travel time *stationary* (usually a minimum).
+    Light follows a few rules so faithfully that we stopped noticing them long ago.
+    We see them every day and pass them by without a second glance, never asking
+    how or why. Like what, you may ask?
 
-    In a medium with refractive index $n$, light moves at $v = c/n$. A short
-    piece of path $ds$ therefore takes time $dt = n\,ds/c$, and the whole trip takes
+    **1. Light travels in straight lines**
 
-    $$
-    T = \frac{1}{c}\int_A^B n\,ds .
-    $$
+    In a laser tag arena, the fog makes the beams visible: each one is a
+    perfectly straight line from the gun to its target. In any uniform
+    material, like air, water or glass, light goes from one point to another
+    along a straight line.
 
-    The integral $\int n\,ds$ is the **optical path length**. Minimising $T$ is the
-    same as minimising it.
+    **2. Light bounces off a mirror at the same angle it arrives**
 
-    This page has two parts:
+    Have you ever used a small pocket mirror to see something behind you?
+    What are you relying on? Light from the object travels to the mirror and
+    bounces off it toward your eye, and it always leaves the mirror at exactly
+    the same angle it arrived. Angle in = angle out. That's why you can tilt the
+    mirror until the thing you want to see lines up.
 
-    1. **Ordinary calculus.** The path is two straight lines, so the only unknown is
-       one number $x$: where the ray crosses the interface. We get $T(x)$ and set $dT/dx = 0$.
-    2. **Calculus of variations.** The unknown is a *whole curve* $y(x)$. That
-       calls for a new tool, the Euler–Lagrange equation.
+    **3. Light bends when it passes from one material into another**
+
+    Have you ever dropped a coin in a pond and tried to pick it up? It looks
+    close and easy to reach, yet your hand has to go deeper than you expected.
+    The light from the coin bends as it leaves the water, so your eye traces it
+    back to a spot that is shallower than where the coin really lies. This
+    bending follows a precise rule called **Snell's law**.
+
+    Let's look at the coin in the pond again. Light does not take the
+    straight path we might expect: it bends! Why it bends is easiest to
+    explain with the wave nature of light, which is a story for another page.
+    For now, picture a car driving from asphalt onto sand at an angle: one front
+    wheel reaches the sand before the other and slows down first, so the car
+    swerves into a new direction. Light turns in a similar way whenever it
+    crosses at an angle between two materials in which its speed differs, like
+    water and air. It all comes down to speed: light spends more of its trip
+    where it is fast, and less where it is slow.
+
+    So what do these three have in common? In each case, light could have taken
+    countless other paths from where it started to where it ended up. The path it
+    actually takes is special in one way: its **travel time**.
+
+    This is exactly the question Pierre de Fermat asked in the 17th century. He
+    looked at the paths light takes and asked what they have in common. His
+    answer is known today as **Fermat's principle**.
+    
     """)
     return
 
