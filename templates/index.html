@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <style>
+    :root { --ink: #1d2433; --muted: #5b6475; --line: #e3e6ec; --accent: #2b6cb0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+           color: var(--ink); background: #fafbfc; line-height: 1.5; }
+    header, main, footer { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header { padding-top: 56px; padding-bottom: 24px; }
+    h1 { font-size: 2.2rem; margin: 0 0 8px; }
+    header p { color: var(--muted); margin: 0; font-size: 1.1rem; }
+    h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+         color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-top: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card { display: block; padding: 20px; background: #fff; border: 1px solid var(--line);
+            border-radius: 10px; text-decoration: none; color: inherit;
+            transition: border-color .15s, transform .15s; }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 6px; color: var(--accent); font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    footer { color: var(--muted); font-size: 0.85rem; padding-top: 48px; padding-bottom: 48px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{TITLE}}</h1>
+    <p>{{SUBTITLE}}</p>
+  </header>
+  <main>
+{{SECTIONS}}
+  </main>
+  <footer>Each app runs Python directly in your browser. The first load takes a few seconds.</footer>
+</body>
+</html>
