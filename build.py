@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 SITE_TITLE = "Learning Lab"
-SITE_SUBTITLE = "Interactive notes: one small simulation for every concept I learn."
+SITE_SUBTITLE = "Optics, made simple and interactive"
 
 
 def export_notebook(name: str) -> None:
