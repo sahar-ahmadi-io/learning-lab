@@ -1,8 +1,7 @@
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium")
-
+app = marimo.App(width="medium", css_file="style.css")
 
 @app.cell
 def _():
