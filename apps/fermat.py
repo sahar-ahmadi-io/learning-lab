@@ -18,13 +18,13 @@ def _(mo):
 
     Light follows a few rules so faithfully that we stopped noticing them long ago.
     We see them every day and pass them by without a second glance, never asking
-    how or why. Like what, you may ask?
+    how or why. Such as what?
 
     **1. Light travels in straight lines**
 
     In a laser tag arena, the fog makes the beams visible: each one is a
     perfectly straight line from the gun to its target. In any uniform
-    material, like air, water or glass, light goes from one point to another
+    material, like air, water, or glass, light goes from one point to another
     along a straight line.
 
     **2. Light bounces off a mirror at the same angle it arrives**
@@ -50,8 +50,8 @@ def _(mo):
     wheel reaches the sand before the other and slows down first, so the car
     swerves into a new direction. Light turns in a similar way whenever it
     crosses at an angle between two materials in which its speed differs, like
-    water and air. It all comes down to speed: light spends more of its trip
-    where it is fast, and less where it is slow.
+    water and air. It bends to cut across the slower medium more directly, 
+    trading a bit of angle for a smaller time penalty.
 
     So what do these three have in common? In each case, light could have taken
     countless other paths from where it started to where it ended up. The path it
@@ -76,7 +76,7 @@ def _(mo):
     To see what the path it actually takes has that the others don't, let's
     calculate how long each path takes. But how?
 
-    **What we already know.** In a material with refractive index $n$, light
+    **What we already know:** In a material with refractive index $n$, light
     moves at speed $v = c/n$, where $c$ is the speed of light in vacuum. Take one
     tiny step along the path, of length $ds$. It takes a tiny time
 
@@ -131,6 +131,9 @@ def _(mo, n1, n2, np, plt, x_try):
     _xs = np.linspace(0, _D, 801)
     _T = travel_time(_xs, n1.value, n2.value)
     _x_best = _xs[np.argmin(_T)]
+    # Zoom in around the best grid point for a more exact crossing point
+    _fine = np.linspace(max(_x_best - 0.0025, 0), min(_x_best + 0.0025, _D), 2001)
+    _x_best = _fine[np.argmin(travel_time(_fine, n1.value, n2.value))]
     _xu = x_try.value
 
     _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(10, 4))
@@ -213,7 +216,7 @@ def _(mo):
     that path happened to be the quickest. Many people take Fermat's principle to
     mean that light always takes the quickest path. To clear up that
     misunderstanding, let me show you an example where light's path sits at the
-    top of a hill. The longest path? Yes!
+    top of a hill. A local peak, not a valley.
 
     Take a circular mirror of radius $R$, like the inside of a ring, with its
     centre at O. Points A and B sit inside it, each a distance $a$ from the
@@ -309,8 +312,10 @@ def _(mo, np, phi_try, plt):
     _normal = -_P / _R
     _to_A = np.array([-_a, 0]) - _P
     _to_B = np.array([_a, 0]) - _P
-    _angle_in = np.degrees(np.arccos(_to_A @ _normal / np.linalg.norm(_to_A)))
-    _angle_out = np.degrees(np.arccos(_to_B @ _normal / np.linalg.norm(_to_B)))
+    _cos_in = np.clip(_to_A @ _normal / np.linalg.norm(_to_A), -1.0, 1.0)
+    _cos_out = np.clip(_to_B @ _normal / np.linalg.norm(_to_B), -1.0, 1.0)
+    _angle_in = np.degrees(np.arccos(_cos_in))
+    _angle_out = np.degrees(np.arccos(_cos_out))
     if abs(_angle_in - _angle_out) < 0.05:
         _verdict = "equal, so light really does travel from A to B this way."
     else:
