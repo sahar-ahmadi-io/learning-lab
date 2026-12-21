@@ -203,6 +203,115 @@ def _(mo):
     return
 
 
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## A path at the top of a hill
+
+    Now we know one property of the paths light takes. In our previous example,
+    that path happened to be the quickest. Many people take Fermat's principle to
+    mean that light always takes the quickest path. To clear up that
+    misunderstanding, let me show you an example where light's path sits at the
+    top of a hill. The longest path? Yes!
+
+    Take a circular mirror of radius $R$, like the inside of a ring, with its
+    centre at O. Points A and B sit inside it, each a distance $a$ from the
+    centre. Light leaves A, bounces off the mirror at a point P, and reaches B.
+    The position of P on the mirror is set by the angle $\varphi$.
+    $$
+
+    **Try it:** move P around the mirror and watch the travel time on the right.
+    How many flat spots can you find?
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    phi_try = mo.ui.slider(0, 180, step=1, value=60, label="your reflection point φ (degrees)")
+    phi_try
+    return (phi_try,)
+
+
+@app.cell
+def _(mo, np, phi_try, plt):
+    _R, _a = 1.0, 0.5
+
+    def mirror_time(phi):
+        # Path length A -> P -> B (c = 1, so it equals the time)
+        return np.sqrt(_R**2 + _a**2 + 2 * _a * _R * np.cos(phi)) + np.sqrt(
+            _R**2 + _a**2 - 2 * _a * _R * np.cos(phi)
+        )
+
+    def path(phi):
+        return [-_a, _R * np.cos(phi), _a], [0, _R * np.sin(phi), 0]
+
+    _phis = np.radians(np.linspace(0, 180, 721))
+    _p = np.radians(phi_try.value)
+
+    _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(10, 4.2))
+
+    # Left: the mirror and three paths
+    _t = np.linspace(0, 2 * np.pi, 400)
+    _ax1.plot(_R * np.cos(_t), _R * np.sin(_t), color="gray", lw=3, alpha=0.5)
+    _ax1.plot(*path(np.pi / 2), color="tab:purple", lw=2, label="top of the hill")
+    _ax1.plot(*path(0), color="tab:green", lw=2, label="bottom of a valley")
+    _ax1.plot(*path(_p), "--", color="tab:red", lw=1.5, label="your path")
+    _ax1.plot([-_a, 0, _a], [0, 0, 0], "o", color="k", ms=4)
+    _ax1.text(-_a - 0.05, 0.06, "A", ha="center")
+    _ax1.text(_a + 0.05, 0.06, "B", ha="center")
+    _ax1.text(0, 0.06, "O", ha="center")
+    _ax1.text(_R * np.cos(_p) * 1.1, _R * np.sin(_p) * 1.1, "P", ha="center", color="tab:red")
+
+    # Label the quantities used in the formula
+    _arrow = dict(arrowstyle="<->", color="gray", lw=0.8)
+    _ax1.annotate("", xy=(-_a, -0.12), xytext=(0, -0.12), arrowprops=_arrow)
+    _ax1.text(-_a / 2, -0.27, "a", ha="center", color="gray")
+    _ax1.annotate("", xy=(0, -0.12), xytext=(_a, -0.12), arrowprops=_arrow)
+    _ax1.text(_a / 2, -0.27, "a", ha="center", color="gray")
+    _ax1.annotate("", xy=(0, 0), xytext=(_R * np.cos(np.radians(235)), _R * np.sin(np.radians(235))),
+                  arrowprops=dict(arrowstyle="<-", color="gray", lw=0.8))
+    _ax1.text(-0.42, -0.5, "R", ha="center", color="gray")
+    _ax1.plot([0, _R * np.cos(_p)], [0, _R * np.sin(_p)], ":", color="gray", lw=0.8)
+    _arc = np.linspace(0, _p, 50)
+    _ax1.plot(0.22 * np.cos(_arc), 0.22 * np.sin(_arc), color="gray", lw=0.8)
+    _ax1.text(0.3 * np.cos(_p / 2), 0.3 * np.sin(_p / 2), "φ", ha="center", va="center", color="gray")
+
+    _ax1.set_aspect("equal")
+    _ax1.set_xlim(-1.25, 1.25)
+    _ax1.set_ylim(-1.25, 1.25)
+    _ax1.axis("off")
+    _ax1.legend(loc="lower center", fontsize=7, ncol=3, bbox_to_anchor=(0.5, -0.12))
+    _ax1.set_title("Paths from A to B via a circular mirror")
+
+    # Right: T(phi)
+    _deg = np.degrees(_phis)
+    _ax2.plot(_deg, mirror_time(_phis), color="k")
+    _ax2.plot(90, mirror_time(np.pi / 2), "o", color="tab:purple", label="top of the hill (φ = 90°)")
+    _ax2.plot([0, 180], [mirror_time(0)] * 2, "o", color="tab:green", label="valleys (φ = 0° and 180°)")
+    _ax2.plot(phi_try.value, mirror_time(_p), "o", color="tab:red", label=f"you: φ = {phi_try.value}°")
+    _ax2.set_xlabel("reflection point φ (degrees)")
+    _ax2.set_ylabel("travel time T(φ)  (c = 1)")
+    _ax2.legend(fontsize=8, loc="lower center")
+    _ax2.set_title("Travel time for each reflection point")
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    The curve has three flat spots. Two are valleys: P at the side of the mirror,
+    where light bounces straight back. One is the top of a hill: P at the top of
+    the mirror, where the path is the **longest** of all its neighbours. Light
+    takes all three, and each one obeys "angle in = angle out". Someone standing
+    at B would see the light from A reflected in more than one place on the mirror.
+
+    So light's path is not always the quickest. What all of them share is that the
+    travel-time curve is flat there: they are all **stationary**.
+    """)
+    return
 
 
 if __name__ == "__main__":
