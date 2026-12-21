@@ -82,25 +82,27 @@ def _(mo):
     tiny step along the path, of length $ds$. It takes a tiny time
 
     $$
-    dt = \frac{ds}{v} = \frac{n\,ds}{c} ,
+    dt = \frac{ds}{v} = \frac{n\,ds}{c} 
     $$
 
     using the value of $n$ where that step is. Adding up all the tiny steps from
     A to B gives the total travel time:
 
     $$
-    T = \frac{1}{c}\int_A^B n\,ds .
+    T = \frac{1}{c}\int_A^B n\,ds 
     $$
 
-    **Back to our example.** Here each path is two straight lines, and $n$ is
+    **Back to our example:** Here each path is two straight lines, and $n$ is
     constant along each one, so the integral becomes a simple sum: $n_1$ times the
     length of the first line, plus $n_2$ times the length of the second. A sits at
     height $h_1$, B at depth $h_2$, a horizontal distance $D$ away. If the ray
     crosses the surface at $x$:
 
+
     $$
     T(x) = \frac{1}{c}\Big(n_1\sqrt{x^2 + h_1^2} \;+\; n_2\sqrt{(D-x)^2 + h_2^2}\Big)
     $$
+
 
     Setting $dT/dx = 0$ gives
     $n_1 \dfrac{x}{\sqrt{x^2+h_1^2}} = n_2 \dfrac{D-x}{\sqrt{(D-x)^2+h_2^2}}$,
@@ -145,11 +147,21 @@ def _(mo, n1, n2, np, plt, x_try):
     _ax1.plot([0, _D], [_h1, -_h2], "o", color="k")
     _ax1.text(0.05, _h1 + 0.08, "A")
     _ax1.text(_D - 0.12, -_h2 - 0.2, "B")
-    _ax1.set_xlim(-0.2, _D + 0.2)
+    # Label the distances used in the formula
+    _arrow = dict(arrowstyle="<->", color="gray", lw=0.8)
+    _ax1.annotate("", xy=(0, -1.3), xytext=(_D, -1.3), arrowprops=_arrow)
+    _ax1.text(_D / 2, -1.25, "D", ha="center", color="gray")
+    _ax1.annotate("", xy=(0, -0.08), xytext=(_xu, -0.08), arrowprops=_arrow)
+    _ax1.text(_xu / 2, -0.25, "x", ha="center", color="gray")
+    _ax1.annotate("", xy=(-0.12, 0), xytext=(-0.12, _h1), arrowprops=_arrow)
+    _ax1.text(-0.26, _h1 / 2, "h₁", ha="center", color="gray")
+    _ax1.annotate("", xy=(_D + 0.12, 0), xytext=(_D + 0.12, -_h2), arrowprops=_arrow)
+    _ax1.text(_D + 0.26, -_h2 / 2, "h₂", ha="center", color="gray")
+    _ax1.set_xlim(-0.4, _D + 0.4)
     _ax1.set_ylim(-1.4, 1.4)
     _ax1.set_aspect("equal")
     _ax1.legend(loc="upper right", fontsize=8)
-    _ax1.set_title("Geometry")
+    _ax1.set_title("Paths from A to B")
 
     # Right: T(x)
     _ax2.plot(_xs, _T, color="k")
