@@ -104,9 +104,7 @@ def _(mo):
     $$
 
 
-    Setting $dT/dx = 0$ gives
-    $n_1 \dfrac{x}{\sqrt{x^2+h_1^2}} = n_2 \dfrac{D-x}{\sqrt{(D-x)^2+h_2^2}}$,
-    which is exactly **Snell's law**, $n_1\sin\theta_1 = n_2\sin\theta_2$.
+
 
     **Try it:** drag $x$ yourself and find the bottom of the curve. Then change
     $n_2$ and watch the best crossing point move.
@@ -178,12 +176,31 @@ def _(mo, n1, n2, np, plt, x_try):
     mo.vstack([
         _fig,
         mo.md(
-            f"At the minimum: $n_1\\sin\\theta_1 = {n1.value * _s1:.3f}$ and "
-            f"$n_2\\sin\\theta_2 = {n2.value * _s2:.3f}$. Snell's law falls out of the minimisation."
+            f"**Check:** for light's path, $n_1\\sin\\theta_1 = {n1.value * _s1:.3f}$ and "
+            f"$n_2\\sin\\theta_2 = {n2.value * _s2:.3f}$. The two sides of Snell's law match."
         ),
     ])
     return
 
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **What makes light's path special?** This is what Fermat noticed. The path
+    light takes is not special because its travel time is the smallest number:
+    in other situations it isn't. It is special because there, the travel-time
+    curve is **flat**. Shift the path a tiny bit and the travel time doesn't
+    change, at least not at first. The flat spot can be the bottom of a valley,
+    the top of a hill, or a saddle; here it happens to be a valley. Physicists
+    call such a path **stationary**.
+
+    A flat spot is where the slope of the curve is zero, and the slope of $T(x)$
+    is $dT/dx$. So to find light's path, we set $dT/dx = 0$. That gives
+    $n_1 \dfrac{x}{\sqrt{x^2+h_1^2}} = n_2 \dfrac{D-x}{\sqrt{(D-x)^2+h_2^2}}$,
+    which is exactly **Snell's law**, $n_1\sin\theta_1 = n_2\sin\theta_2$.
+    """)
+    return
 
 @app.cell
 def _(mo):
