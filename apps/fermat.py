@@ -148,8 +148,10 @@ def _(mo, n1, n2, np, plt, x_try):
     _arrow = dict(arrowstyle="<->", color="gray", lw=0.8)
     _ax1.annotate("", xy=(0, -1.3), xytext=(_D, -1.3), arrowprops=_arrow)
     _ax1.text(_D / 2, -1.25, "D", ha="center", color="gray")
-    _ax1.annotate("", xy=(0, -0.08), xytext=(_xu, -0.08), arrowprops=_arrow)
-    _ax1.text(_xu / 2, -0.25, "x", ha="center", color="gray")
+    _ax1.annotate("", xy=(0, 0.08), xytext=(_xu, 0.08), arrowprops=_arrow)
+    _ax1.text(_xu / 2, 0.13, "x", ha="center", color="gray")
+    _ax1.annotate("", xy=(_xu, 0.08), xytext=(_D, 0.08), arrowprops=_arrow)
+    _ax1.text((_xu + _D) / 2, 0.13, "D − x", ha="center", color="gray")
     _ax1.annotate("", xy=(-0.12, 0), xytext=(-0.12, _h1), arrowprops=_arrow)
     _ax1.text(-0.26, _h1 / 2, "h₁", ha="center", color="gray")
     _ax1.annotate("", xy=(_D + 0.12, 0), xytext=(_D + 0.12, -_h2), arrowprops=_arrow)
@@ -309,7 +311,7 @@ def _(mo, np, phi_try, plt):
     _to_B = np.array([_a, 0]) - _P
     _angle_in = np.degrees(np.arccos(_to_A @ _normal / np.linalg.norm(_to_A)))
     _angle_out = np.degrees(np.arccos(_to_B @ _normal / np.linalg.norm(_to_B)))
-    if abs(_angle_in - _angle_out) < 0.5:
+    if abs(_angle_in - _angle_out) < 0.05:
         _verdict = "equal, so light really does travel from A to B this way."
     else:
         _verdict = "not equal, so light does not take this path."
