@@ -3,6 +3,6 @@
     "file": "fermat.py",
     "area": "Optics",
     "title": "Fermat's principle",
-    "description": "Light takes the quickest path. Derive Snell's law from a minimum, then let the computer bend a ray through a graded medium using the calculus of variations."
+    "description": "Out of countless possible paths, light takes only certain ones. What do they have in common? Explore it with refraction and a curved mirror you can play with."
   }
 ]
