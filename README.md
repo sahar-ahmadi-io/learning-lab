@@ -29,3 +29,10 @@ pip install -r requirements.txt
 python build.py
 python -m http.server -d _site 8000
 ```
+
+## Licence
+
+The code in this repository is released under the [MIT Licence](LICENSE).
+The texts and explanations are released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you are welcome to
+share and adapt them, as long as you credit me.
