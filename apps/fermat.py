@@ -15,7 +15,7 @@ def _():
 @app.cell
 def _(mo):
     mo.md(r"""
-        # Fermat's principle and the calculus of variations
+    # Fermat's principle
 
     Light follows a few rules so faithfully that we stopped noticing them long ago.
     We see them every day and pass them by without a second glance, never asking
@@ -190,8 +190,8 @@ def _(mo):
     **What makes light's path special?** This is what Fermat noticed. The path
     light takes is not special because its travel time is the smallest number:
     in other situations it isn't. It is special because there, the travel-time
-    curve is **flat**. Shift the path a tiny bit and the travel time doesn't
-    change, at least not at first. The flat spot can be the bottom of a valley,
+    curve is **flat**. Shift the path a tiny bit and the travel time barely
+    changes. That flat spot can be the bottom of a valley,
     the top of a hill, or a saddle; here it happens to be a valley. Physicists
     call such a path **stationary**.
 
@@ -202,147 +202,7 @@ def _(mo):
     """)
     return
 
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ## Part 2: when the unknown is a whole curve
 
-    Now let the refractive index change *smoothly* with height, $n = n(y)$, as in
-    air over a hot road (the mirage). There is no single crossing point to
-    optimise any more. The unknown is the entire path $y(x)$, and the time is a
-    **functional**, a number that depends on a whole function:
-
-    $$
-    T[y] = \frac{1}{c}\int_0^L n(y)\,\sqrt{1 + y'^2}\;dx ,
-    \qquad\text{using } ds = \sqrt{1+y'^2}\,dx .
-    $$
-
-    **The key idea of the calculus of variations.** Take the best path $y(x)$ and
-    add a small wiggle $\varepsilon\,\eta(x)$ that is zero at both ends. If $y$
-    really is the best path, then *no* wiggle can change $T$ to first order in
-    $\varepsilon$. Requiring that for every possible wiggle gives the
-    **Euler–Lagrange equation** for $\mathcal{L}(y, y') = n(y)\sqrt{1+y'^2}$:
-
-    $$
-    \frac{\partial \mathcal{L}}{\partial y} - \frac{d}{dx}\frac{\partial \mathcal{L}}{\partial y'} = 0 .
-    $$
-
-    **A shortcut.** $\mathcal{L}$ does not depend on $x$ directly, so the
-    Euler–Lagrange equation simplifies to a conserved quantity (the Beltrami identity):
-
-    $$
-    \mathcal{L} - y'\frac{\partial \mathcal{L}}{\partial y'} = \frac{n(y)}{\sqrt{1+y'^2}} = \text{constant}
-    \quad\Longleftrightarrow\quad n(y)\cos\theta = \text{constant},
-    $$
-
-    where $\theta$ is the angle between the ray and the horizontal. This is
-    Snell's law again, now holding at *every point* of a smoothly varying medium.
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ### Watching the computer do the variation
-
-    Below, the path is chopped into 40 straight pieces. The computer starts from
-    a straight line and repeatedly nudges each point in whichever direction
-    lowers the optical path length (gradient descent). That is the wiggle
-    argument done by brute force.
-
-    The index is $n(y) = 1 + g\,y$. With $g > 0$ the air is slower higher up, so
-    the light dips down into the faster region. Move the **iteration** slider to
-    watch the path relax, and check that $n\cos\theta$ becomes flat, as the
-    Euler–Lagrange equation predicts.
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    g = mo.ui.slider(-0.8, 0.8, step=0.05, value=0.6, label="index gradient g")
-    step = mo.ui.slider(0, 6, step=1, value=6, label="iteration (log scale)")
-    mo.hstack([g, step], justify="start")
-    return g, step
-
-
-@app.cell
-def _(g, np):
-    # Relax a discretised path toward minimum optical path length.
-    CHECKPOINTS = [0, 10, 30, 100, 300, 1000, 4000]
-
-    def relax(gradient, n_pts=40, length=1.0, iters=4000):
-        x = np.linspace(0, length, n_pts + 1)
-        dx = x[1] - x[0]
-        y = np.zeros_like(x)
-        history = {0: y.copy()}
-        for k in range(1, iters + 1):
-            dy = np.diff(y)
-            s = np.sqrt(dx**2 + dy**2)               # length of each piece
-            n_mid = 1 + gradient * (y[:-1] + y[1:]) / 2  # index at each piece
-            # d(n*s)/dy for the two ends of each piece
-            a = 0.5 * gradient * s
-            b = n_mid * dy / s
-            grad = np.zeros_like(y)
-            grad[:-1] += a - b
-            grad[1:] += a + b
-            grad[0] = grad[-1] = 0.0                 # endpoints A and B stay fixed
-            y -= 0.4 * dx * grad
-            if k in CHECKPOINTS:
-                history[k] = y.copy()
-        return x, history
-
-    x_path, history = relax(g.value)
-    return CHECKPOINTS, history, x_path
-
-
-@app.cell
-def _(CHECKPOINTS, g, history, mo, np, plt, step, x_path):
-    _k = CHECKPOINTS[step.value]
-    _y = history[_k]
-    _n = lambda yy: 1 + g.value * yy
-    _opl = np.sum(_n((_y[:-1] + _y[1:]) / 2) * np.hypot(np.diff(x_path), np.diff(_y)))
-    # n*cos(theta) on each straight piece: index at its midpoint, slope of the piece
-    _x_mid = (x_path[:-1] + x_path[1:]) / 2
-    _slope = np.diff(_y) / np.diff(x_path)
-    _invariant = _n((_y[:-1] + _y[1:]) / 2) / np.sqrt(1 + _slope**2)
-
-    _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(10, 4))
-
-    _Y, _X = np.mgrid[-0.3:0.3:200j, 0:1:2j]
-    _ax1.imshow(_n(_Y), extent=[0, 1, -0.3, 0.3], origin="lower", cmap="Blues",
-                aspect="auto", vmin=0.7, vmax=1.3, alpha=0.6)
-    _ax1.plot(x_path, history[0], ":", color="gray", label="start (straight line)")
-    _ax1.plot(x_path, _y, "-o", ms=2.5, color="tab:orange", label=f"iteration {_k}")
-    _ax1.set_ylim(-0.3, 0.3)
-    _ax1.set_title(f"Path  (darker = higher n)   optical length = {_opl:.5f}")
-    _ax1.legend(fontsize=8, loc="upper right")
-
-    _ax2.plot(_x_mid, _invariant, color="tab:purple")
-    _ax2.set_ylim(_invariant.mean() - 0.05, _invariant.mean() + 0.05)
-    _ax2.set_xlabel("x")
-    _ax2.set_title(r"$n\cos\theta$ along the path (flat once converged)")
-    _fig.tight_layout()
-
-    _spread = 100 * _invariant.std() / _invariant.mean()
-    mo.vstack([_fig, mo.md(f"Spread of $n\\cos\\theta$ along the path: **{_spread:.3f}%**")])
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ## Check yourself
-
-    1. In Part 1, set $n_1 = n_2$. Where is the minimum, and why?
-    2. In Part 2, flip the sign of $g$. Which way does the path bend now, and
-       where is the light travelling fastest?
-    3. Why must the wiggle $\eta(x)$ be zero at A and B?
-    4. Derive $\partial\mathcal{L}/\partial y'$ for $\mathcal{L} = n(y)\sqrt{1+y'^2}$
-       and confirm the Beltrami expression above.
-    """)
-    return
 
 
 if __name__ == "__main__":
