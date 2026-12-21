@@ -30,9 +30,12 @@ python build.py
 python -m http.server -d _site 8000
 ```
 
+
 ## Licence
 
-The code in this repository is released under the [MIT Licence](LICENSE).
-The texts and explanations are released under
+The written content of the pages (the explanations, examples and their
+presentation) is released under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you are welcome to
-share and adapt them, as long as you credit me.
+share and adapt it, as long as you credit me.
+
+The code, written with the help of AI, is released under the [MIT Licence](LICENSE).
