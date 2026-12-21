@@ -218,7 +218,15 @@ def _(mo):
     centre at O. Points A and B sit inside it, each a distance $a$ from the
     centre. Light leaves A, bounces off the mirror at a point P, and reaches B.
     The position of P on the mirror is set by the angle $\varphi$.
+    
+    Light travels through air the whole way, so its speed never changes and the
+    travel time is simply the length of the path divided by $c$:
+
     $$
+    T(\varphi) = \frac{1}{c}\Big(\sqrt{R^2 + a^2 + 2aR\cos\varphi}
+    \;+\; \sqrt{R^2 + a^2 - 2aR\cos\varphi}\Big)
+    $$
+
 
     **Try it:** move P around the mirror and watch the travel time on the right.
     How many flat spots can you find?
@@ -295,7 +303,24 @@ def _(mo, np, phi_try, plt):
     _ax2.legend(fontsize=8, loc="lower center")
     _ax2.set_title("Travel time for each reflection point")
     _fig.tight_layout()
-    _fig
+    # Live check: angle in and angle out, measured from the normal (the radius at P)
+    _P = np.array([_R * np.cos(_p), _R * np.sin(_p)])
+    _normal = -_P / _R
+    _to_A = np.array([-_a, 0]) - _P
+    _to_B = np.array([_a, 0]) - _P
+    _angle_in = np.degrees(np.arccos(_to_A @ _normal / np.linalg.norm(_to_A)))
+    _angle_out = np.degrees(np.arccos(_to_B @ _normal / np.linalg.norm(_to_B)))
+    if abs(_angle_in - _angle_out) < 0.5:
+        _verdict = "equal, so light really does travel from A to B this way."
+    else:
+        _verdict = "not equal, so light does not take this path."
+    mo.vstack([
+        _fig,
+        mo.md(
+            f"**Check:** at your P, angle in = {_angle_in:.1f}°, "
+            f"angle out = {_angle_out:.1f}°: {_verdict}"
+        ),
+    ])
     return
 
 
