@@ -69,10 +69,34 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Part 1: refraction at a flat surface
+    ## The special property of the path light takes
 
-    A sits at height $h_1$ in medium $n_1$. B sits at depth $h_2$ in medium $n_2$,
-    a horizontal distance $D$ away. If the ray crosses the surface at $x$:
+    Let's go back to light crossing from one material into another, as in the
+    figure below. Light leaves point A, enters a second, optically denser
+    material, and arrives at point B. It could take countless paths from A to B.
+    To see what the path it actually takes has that the others don't, let's
+    calculate how long each path takes. But how?
+
+    **What we already know.** In a material with refractive index $n$, light
+    moves at speed $v = c/n$, where $c$ is the speed of light in vacuum. Take one
+    tiny step along the path, of length $ds$. It takes a tiny time
+
+    $$
+    dt = \frac{ds}{v} = \frac{n\,ds}{c} ,
+    $$
+
+    using the value of $n$ where that step is. Adding up all the tiny steps from
+    A to B gives the total travel time:
+
+    $$
+    T = \frac{1}{c}\int_A^B n\,ds .
+    $$
+
+    **Back to our example.** Here each path is two straight lines, and $n$ is
+    constant along each one, so the integral becomes a simple sum: $n_1$ times the
+    length of the first line, plus $n_2$ times the length of the second. A sits at
+    height $h_1$, B at depth $h_2$, a horizontal distance $D$ away. If the ray
+    crosses the surface at $x$:
 
     $$
     T(x) = \frac{1}{c}\Big(n_1\sqrt{x^2 + h_1^2} \;+\; n_2\sqrt{(D-x)^2 + h_2^2}\Big)
