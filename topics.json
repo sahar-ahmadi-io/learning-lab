@@ -4,5 +4,11 @@
     "area": "Optics",
     "title": "Fermat's principle",
     "description": "Out of countless possible paths, light takes only certain ones. What do they have in common? Explore it with refraction and a curved mirror you can play with."
+  },
+  {
+    "file": "light-as-a-field.py",
+    "area": "Optics",
+    "title": "Light as a field",
+    "description": "Is light a line, a wave, or something else? Start in a dark room, then see what the field is doing: why an opening spreads light, why Fermat's paths win, and what aberration is."
   }
 ]
