@@ -111,7 +111,8 @@ def _(mo):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electric and magnetic field arrows along a line</title>
 <style>
-  html, body { margin: 0; background: transparent; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #6b6a58; }
+  html { margin: 0; background: transparent; }
+  body { max-width: 680px; margin: 0 auto; background: transparent; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #6b6a58; }
   canvas { width: 100%; aspect-ratio: 680 / 380; display: block; touch-action: none; cursor: grab; color: #6b6a58; }
   .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 10px; font-size: 13px; }
   .ctl button { font: inherit; padding: 4px 12px; border: 1px solid #cfc9b8; border-radius: 6px; background: transparent; color: #3a3a30; cursor: pointer; }
