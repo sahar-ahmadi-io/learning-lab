@@ -35,27 +35,34 @@ def _(mo):
     mo.md(r"""
     # Light as a field
 
-    The first lesson followed light along paths: straight lines, bent lines,
-    and Fermat's rule for which paths light takes. This lesson asks what is
-    actually there along those paths.
+    In ray optics, we draw light as clean, straight lines. This is the picture
+    behind Snell's law and [Fermat's principle](../fermat/). It works
+    remarkably well in many situations, until it doesn't. Those lines only
+    mark the direction light is travelling in. They are not the light itself.
 
-    ## The dark room
+    Around 1803, Thomas Young held a thin card in a beam of sunlight and found
+    that light does things a simple ray cannot explain: the shadow was not
+    plain, but crossed by bands of light and dark. In his lectures of 1807 he
+    sketched the two-opening version of the setup, where light from a single
+    source passes through two narrow openings side by side and reaches a
+    screen beyond them.
 
-    Close the shades in a room and let daylight in through thin slits. You see
-    straight bright stripes crossing the room (the dust in the air makes them
-    visible). The line picture works well: a stripe goes exactly where a line
-    would.
+    <figure style="margin: 1.5rem auto; max-width: 560px;">
+      <img src="public/young-fig442.jpg" alt="Thomas Young's drawing of bright and dark bands behind two small openings" style="width: 100%; height: auto; display: block;">
+      <figcaption style="font-size: 0.85em; color: #6b6259; margin-top: 0.5rem;">Thomas Young, <em>A Course of Lectures on Natural Philosophy and the Mechanical Arts</em> (London, 1807), vol. 1, Plate XXX, Fig. 442. Courtesy of The Linda Hall Library of Science, Engineering &amp; Technology (CC BY 4.0). Cropped and rotated by about 2° to level it.</figcaption>
+    </figure>
 
-    Now make the opening thinner and thinner. If light were a thin line, the
-    stripe should get thinner too. Try it with a laser and a slit about as thin
-    as a hair: the stripe does not shrink, it **widens**, and breaks up into
-    bright and dark bands. A line cannot do that, so something else must be
-    going on.
+    If light were just independent straight rays, we would expect two bright
+    stripes on the screen, one behind each opening. Young's drawing shows
+    something else: a whole series of bright and dark bands, with darkness in
+    places either opening alone would have lit. Independent rays cannot
+    produce that. So if light is not just rays marching along straight lines,
+    what is it?
 
-    ## What is at every point of the room?
+    ## What is at every point?
 
-    Look at the room again. The light is not only on the lines. At every point
-    of the room, something is happening.
+    Young's bands show that light is not only on the lines. At every point of
+    the space between the openings and the screen, something is happening.
 
     A **field** is a quantity that has a value at every point in space, and the
     value can change in time. The temperature in a room is one: each point has
