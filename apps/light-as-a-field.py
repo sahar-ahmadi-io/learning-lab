@@ -72,7 +72,7 @@ def _(mo):
     fall as it passes through. So the real question becomes: what is rising and
     falling?
 
-    ## What is at every point?
+    ## The field
 
     A **field** is a quantity that has a value at every point in space, and
     that value can change in time. The temperature in a room is one example:
