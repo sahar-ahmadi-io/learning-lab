@@ -98,6 +98,11 @@ def _(mo):
     Light is usually drawn as a wavy line. That drawing is easy to misread, so
     let's read it carefully.
 
+    <figure style="margin: 1.5rem auto; max-width: 680px;">
+      <iframe src="public/em-field-3d.html" title="Electric and magnetic field arrows along a line, rotatable in 3D" loading="lazy" style="width: 100%; height: 500px; border: 0; display: block;"></iframe>
+      <figcaption style="font-size: 0.85em; color: #6b6259; margin-top: 0.5rem;">The electric field (green) and the magnetic field (brown) at points along one line, the direction the light travels. Drag to rotate. This is a simplified drawing of an ideal beam.</figcaption>
+    </figure>
+
     **The wavy line is not the light, and it is not a thing that wiggles.** It is
     a graph. Pick one line through space (usually the direction light travels). At
     each position along it, plot the field's value there. The height of the curve
