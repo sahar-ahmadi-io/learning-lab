@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric and magnetic field arrows along a line</title>
+<style>
+  html, body { margin: 0; background: transparent; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #6b6a58; }
+  canvas { width: 100%; aspect-ratio: 680 / 380; display: block; touch-action: none; cursor: grab; color: #6b6a58; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 10px; font-size: 13px; }
+  .ctl button { font: inherit; padding: 4px 12px; border: 1px solid #cfc9b8; border-radius: 6px; background: transparent; color: #3a3a30; cursor: pointer; }
+  .sw { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Electric field arrows (green) and magnetic field arrows (brown) at points along a line, changing with time"></canvas>
+<div class="ctl">
+  <button id="pp" type="button">Pause</button>
+  <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="tips"> join the arrow tips</label>
+  <button id="rs" type="button">Reset view</button>
+  <span>drag to rotate</span>
+</div>
+<div class="ctl" style="margin-top:6px">
+  <span><span class="sw" style="background:#3f7d4e"></span>electric field</span>
+  <span><span class="sw" style="background:#b5651d"></span>magnetic field</span>
+  <span>the line is the direction the light travels</span>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const W=680,H=380,S=56,D=16,A=1.0,K=2*Math.PI/4,OM=2*Math.PI/4;
+let yaw=1.15,pitch=0.28,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sc=1;
+function fit(){const w=cv.clientWidth||W,d=window.devicePixelRatio||1;sc=w/W;cv.width=Math.round(w*d);cv.height=Math.round(w*H/W*d);ctx.setTransform(sc*d,0,0,sc*d,0,0)}
+function P(x,y,z){const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=x*ca+z*sa,z1=-x*sa+z*ca,y1=y*cp-z1*sp,z2=y*sp+z1*cp,f=D/(D-z2);
+ return [W/2+x1*f*S,H/2-y1*f*S,z2]}
+function arrow(p,q,c,w){const dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy);if(n<2.5)return;
+ const ux=dx/n,uy=dy/n,h=Math.min(9,n*0.8),bx=q[0]-ux*h,by=q[1]-uy*h;
+ ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=w;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(bx,by);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(bx-uy*h*0.42,by+ux*h*0.42);ctx.lineTo(bx+uy*h*0.42,by-ux*h*0.42);ctx.closePath();ctx.fill()}
+function draw(){
+ const col=getComputedStyle(cv).color;ctx.clearRect(0,0,W,H);
+ const a0=P(0,0,-5.6),a1=P(0,0,5.8);
+ ctx.strokeStyle=col;ctx.globalAlpha=0.55;ctx.setLineDash([3,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a0[0],a0[1]);ctx.lineTo(a1[0],a1[1]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ const showTips=document.getElementById('tips').checked;
+ if(showTips){[['#3f7d4e',0],['#b5651d',1]].forEach(([c,k])=>{ctx.strokeStyle=c;ctx.globalAlpha=0.55;ctx.lineWidth=1.5;ctx.beginPath();
+  for(let i=0;i<=160;i++){const z=-5+i*10/160,e=A*Math.cos(K*z-OM*t),p=k?P(-e,0,z):P(0,e,z);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke();ctx.globalAlpha=1})}
+ const items=[];for(let i=0;i<26;i++){const z=-5+i*0.4;items.push({z,d:P(0,0,z)[2]})}
+ items.sort((a,b)=>a.d-b.d);
+ for(const it of items){const z=it.z,e=A*Math.cos(K*z-OM*t),o=P(0,0,z);
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(o[0],o[1],2.6,0,6.2832);ctx.fill();
+  arrow(o,P(-e,0,z),'#b5651d',2.6);arrow(o,P(0,e,z),'#3f7d4e',2.6)}
+ const q=P(0,0,5.8);arrow(P(0,0,5.2),q,col,1.5);
+}
+let last=0;function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;if(playing)t+=dt;draw();requestAnimationFrame(loop)}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*0.01;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
+document.getElementById('pp').onclick=function(){playing=!playing;this.textContent=playing?'Pause':'Play'};
+document.getElementById('rs').onclick=()=>{yaw=1.15;pitch=0.28};
+if(!playing)document.getElementById('pp').textContent='Play';
+window.addEventListener('resize',fit);fit();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
