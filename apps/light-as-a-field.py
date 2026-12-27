@@ -1,0 +1,760 @@
+import marimo
+
+__generated_with = "0.26.1"
+app = marimo.App(width="medium", css_file="style.css")
+
+
+@app.cell
+def _():
+    import marimo as mo
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    GREEN = "#3f7d4e"
+    YELLOW = "#E0BE4F"
+    MUTED = "#6b6a58"
+    BROWN = "#b5651d"
+    LINE = "#e6e1d3"
+
+    plt.rcParams.update({
+        "font.size": 9,
+        "axes.edgecolor": MUTED,
+        "axes.labelcolor": MUTED,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "figure.facecolor": "#FBF9F5",
+        "axes.facecolor": "#FBF9F5",
+    })
+    return BROWN, GREEN, LINE, MUTED, YELLOW, mo, np, plt
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    # Light as a field
+
+    The first lesson followed light along paths: straight lines, bent lines,
+    and Fermat's rule for which paths light takes. This lesson asks what is
+    actually there along those paths.
+
+    ## The dark room
+
+    Close the shades in a room and let daylight in through thin slits. You see
+    straight bright stripes crossing the room (the dust in the air makes them
+    visible). The line picture works well: a stripe goes exactly where a line
+    would.
+
+    Now make the opening thinner and thinner. If light were a thin line, the
+    stripe should get thinner too. Try it with a laser and a slit about as thin
+    as a hair: the stripe does not shrink, it **widens**, and breaks up into
+    bright and dark bands. A line cannot do that, so something else must be
+    going on.
+
+    ## What is at every point of the room?
+
+    Look at the room again. The light is not only on the lines. At every point
+    of the room, something is happening.
+
+    A **field** is a quantity that has a value at every point in space, and the
+    value can change in time. The temperature in a room is one: each point has
+    a number. The **electric field** is the same kind of thing, except each
+    point has an arrow, a strength and a direction.
+
+    **The field is what light is.** It is not a thin line, and it is not a thin
+    wave.
+
+    A point here is a mathematical point: it has no size. Choosing a point does
+    not use up any space, just as the temperature at a point in the room does not.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## The wavy line, and what it really draws
+
+    Light is usually drawn as a wavy line. That drawing is easy to misread, so
+    let's read it carefully.
+
+    **The wavy line is not the light, and it is not a thing that wiggles.** It is
+    a graph. Pick one line through space (usually the direction light travels). At
+    each position along it, plot the field's value there. The height of the curve
+    is the field's value, not a distance in space: the up-and-down of the curve is
+    not a sideways movement or a size.
+
+    There are two ways to read the same graph:
+
+    - **As a snapshot in space.** Freeze time and walk along the line. The curve
+      shows the field at each position. The spacing between repeats is the
+      **wavelength**.
+    - **As a recording in time.** Stand at one position and watch. The same curve,
+      read against time, shows how the field there rises and falls. The time
+      between repeats is the **period**.
+
+    Move the two sliders and watch the same dot in both graphs.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    t_s = mo.ui.slider(0, 3, step=0.05, value=0.0, label="time t (in periods)", show_value=True)
+    x_s = mo.ui.slider(0, 4, step=0.05, value=1.0, label="position x (in wavelengths)", show_value=True)
+    mo.hstack([t_s, x_s], justify="start", gap=2)
+    return t_s, x_s
+
+
+@app.cell
+def _(GREEN, MUTED, YELLOW, np, plt, t_s, x_s):
+    _x = np.linspace(0, 4, 500)
+    _t = np.linspace(0, 3, 500)
+    _fig, (_a1, _a2) = plt.subplots(1, 2, figsize=(9.5, 3.2))
+
+    _a1.plot(_x, np.cos(2 * np.pi * _x), color=MUTED, lw=1, ls="--", label="same field at t = 0")
+    _a1.plot(_x, np.cos(2 * np.pi * (_x - t_s.value)), color=GREEN, lw=2.2, label="field now")
+    _a1.plot([x_s.value], [np.cos(2 * np.pi * (x_s.value - t_s.value))], "o",
+             color=YELLOW, mec=GREEN, ms=10, zorder=5)
+    _a1.axhline(0, color=MUTED, lw=0.5)
+    _a1.set_xlabel("position along the path (wavelengths)")
+    _a1.set_ylabel("field value")
+    _a1.set_title("Snapshot in space (time frozen)", color=MUTED, fontsize=10)
+    _a1.legend(frameon=False, loc="upper center", fontsize=8, ncol=2)
+    _a1.set_ylim(-1.5, 2.0)
+
+    _a2.plot(_t, np.cos(2 * np.pi * (x_s.value - _t)), color=GREEN, lw=2.2)
+    _a2.plot([t_s.value], [np.cos(2 * np.pi * (x_s.value - t_s.value))], "o",
+             color=YELLOW, mec=GREEN, ms=10, zorder=5)
+    _a2.axhline(0, color=MUTED, lw=0.5)
+    _a2.set_xlabel("time (periods)")
+    _a2.set_ylabel("field value")
+    _a2.set_title("Recording in time (place fixed)", color=MUTED, fontsize=10)
+    _a2.set_ylim(-1.5, 1.5)
+
+    _fig.tight_layout()
+    plt.close(_fig)
+    _fig
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **What "travelling" means.** Slide the time slider. The pattern in the left
+    graph moves forward: the values are found a bit further along the path. But
+    the dot never moves sideways. The field at each point just rises and falls in
+    place. Nothing travels along with the pattern, only the pattern itself.
+
+    **Then what is "wave"?** It is not a thing. It names how the field behaves:
+    the field's change at one point is tied to its neighbours, so a change at one
+    place shows up at the next place a moment later, and then the next. Because
+    of that tie, the pattern of change moves at the speed of light. So "light is
+    a wave" is shorthand for "the field obeys the wave equation". The field is
+    what is real.
+
+    **And the straight line?** For a laser beam, the field's energy flows in one
+    direction. That direction is what the line draws. The line is not the light and
+    not a thin thing: it is a label for *the direction the field's energy flows
+    here*. It is accurate as long as everything the light meets is much bigger than
+    its wavelength. That is exactly when the field picture reduces to straight lines.
+
+    So the two drawings answer two different questions:
+
+    - the wavy line: *what is the field doing along this path?*
+    - the straight line: *where is the energy going?*
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Light is never a single wave, and it has size
+
+    The wavy line is drawn endless and perfect. Real light is not. A source emits
+    for a short time $\Delta t$ and then stops, so the field exists as a stretch of
+    wave, a **wave train**, of length
+
+    $$
+    L = c\,\Delta t .
+    $$
+
+    Before and after that stretch, the source was not emitting. This length is
+    called the **coherence length**. The numbers differ a lot between sources
+    (typical values; real ones vary).
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    src_d = mo.ui.dropdown(
+        options={
+            "Sunlight (about 3 fs)": 3.3e-15,
+            "An LED (about 30 fs)": 3e-14,
+            "A single atom (about 10 ns)": 1e-8,
+            "A helium-neon laser (about 1 ns)": 1e-9,
+            "A very stable laser (about 1 µs)": 1e-6,
+        },
+        value="A single atom (about 10 ns)",
+        label="Source",
+    )
+    dia_s = mo.ui.slider(0.1, 5, step=0.1, value=1.0, label="beam width (mm)", show_value=True)
+    mo.hstack([src_d, dia_s], justify="start", gap=2)
+    return dia_s, src_d
+
+
+@app.cell
+def _(BROWN, GREEN, MUTED, YELLOW, dia_s, mo, np, plt, src_d):
+    _c = 3.0e8
+    _lam = 550e-9
+    _names = ["Sunlight", "LED", "He-Ne laser", "Single atom", "Stable laser"]
+    _dts = [3.3e-15, 3e-14, 1e-9, 1e-8, 1e-6]
+    _Ls = [_c * d for d in _dts]
+    _dt = src_d.value
+    _L = _c * _dt
+    _n = _L / _lam
+    _d_m = dia_s.value * 1e-3
+    _V_m3 = np.pi * (_d_m / 2) ** 2 * _L
+
+    def _fmt_len(L):
+        if L >= 1000:
+            return f"{L / 1000:.3g} km"
+        if L >= 1:
+            return f"{L:.3g} m"
+        if L >= 1e-2:
+            return f"{L * 100:.3g} cm"
+        if L >= 1e-3:
+            return f"{L * 1e3:.3g} mm"
+        return f"{L * 1e6:.3g} µm"
+
+    def _fmt_vol(V):
+        cm3 = V * 1e6
+        if cm3 >= 1:
+            return f"{cm3:.2g} cm³"
+        return f"{cm3 * 1e3:.2g} mm³"
+
+    _fig, _ax = plt.subplots(figsize=(8.5, 2.6))
+    for _i, (_nm, _l) in enumerate(zip(_names, _Ls)):
+        _sel = abs(_l - _L) / _L < 1e-6
+        _ax.hlines(_i, 1e-7, _l, color=GREEN if _sel else YELLOW, lw=6 if _sel else 4, alpha=1 if _sel else 0.7)
+    _ax.set_xscale("log")
+    _ax.set_yticks(range(len(_names)))
+    _ax.set_yticklabels(_names)
+    _ax.set_xlim(1e-7, 1e4)
+    _ax.set_xticks([1e-6, 1e-3, 1, 1e3])
+    _ax.set_xticklabels(["1 µm", "1 mm", "1 m", "1 km"])
+    _ax.set_xlabel("length of one wave train (log scale)")
+    _fig.tight_layout()
+    plt.close(_fig)
+
+    _text = mo.md(
+        f"""
+        One wave train from this source is about **{_fmt_len(_L)}** long, which is about
+        **{_n:,.0f} wavelengths** of green light. If it travels in a beam
+        {dia_s.value:g} mm wide, the region it fills is about
+        **{_fmt_vol(_V_m3)}**.
+        """
+    )
+    mo.vstack([_fig, _text])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    Light from a source is a stream of such trains, one after another and side by
+    side, each with its own start, end and phase. That is why real light is never
+    a single wave.
+
+    **A wave has two sizes.** The *wavelength* is the spacing of the oscillation
+    along the direction of travel. The *width* is how far the field extends across
+    it. A single atom's field spreads over a whole growing shell around it. A laser
+    beam is about a millimetre wide, which is thousands of wavelengths. The region
+    light fills has a volume: length along, width across.
+
+    And the width has a limit: **light cannot stay narrower than about a wavelength
+    without spreading.** Why, we'll see in the section on openings.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Adding fields
+
+    When light from two places arrives at the same point, the fields **add**, point
+    by point, only where they overlap. What the sum looks like depends on whether the
+    two are *in step* (crests together) or *out of step* (one's crest meets the
+    other's trough).
+
+    Your eye cannot follow the field's rise and fall; it responds to the **size of
+    the swing**, averaged in time (strictly, to the average of the field squared,
+    which grows as swing²).
+
+    Slide the phase difference between two waves arriving at one point.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    phase_s = mo.ui.slider(0, 360, step=5, value=0, label="phase difference (degrees)", show_value=True)
+    phase_s
+    return (phase_s,)
+
+
+@app.cell
+def _(GREEN, MUTED, YELLOW, np, phase_s, plt):
+    _t = np.linspace(0, 3, 600)
+    _phi = np.deg2rad(phase_s.value)
+    _w1 = np.cos(2 * np.pi * _t)
+    _w2 = np.cos(2 * np.pi * _t - _phi)
+    _fig, (_a1, _a2) = plt.subplots(1, 2, figsize=(9.5, 3.2), gridspec_kw={"width_ratios": [1.6, 1]})
+    _a1.plot(_t, _w1, color=MUTED, lw=3, alpha=0.5, label="wave 1")
+    _a1.plot(_t, _w2, color=YELLOW, lw=1.8, label="wave 2")
+    _a1.plot(_t, _w1 + _w2, color=GREEN, lw=2.4, label="sum (what the point feels)")
+    _a1.axhline(0, color=MUTED, lw=0.5)
+    _a1.set_ylim(-2.3, 3.0)
+    _a1.set_xlabel("time (periods) at one point")
+    _a1.set_ylabel("field value")
+    _a1.legend(frameon=False, loc="upper center", fontsize=8, ncol=3)
+
+    _ph = np.linspace(0, 360, 361)
+    _b = np.cos(np.deg2rad(_ph) / 2) ** 2
+    _a2.plot(_ph, _b, color=GREEN, lw=2)
+    _a2.plot([phase_s.value], [np.cos(_phi / 2) ** 2], "o", color=YELLOW, mec=GREEN, ms=10)
+    _a2.set_xticks([0, 90, 180, 270, 360])
+    _a2.set_xlabel("phase difference (degrees)")
+    _a2.set_ylabel("brightness (1 = in step)")
+    _fig.tight_layout()
+    plt.close(_fig)
+    _fig
+    return
+
+
+@app.cell
+def _(mo):
+    n_s = mo.ui.slider(2, 50, step=1, value=10, label="number of waves N", show_value=True)
+    mo.vstack([
+        mo.md(r"""
+        Real sources give many waves with unrelated phases. How bright is the
+        sum of $N$ waves of equal size?
+        """),
+        n_s,
+    ])
+    return (n_s,)
+
+
+@app.cell
+def _(mo, n_s, np):
+    _N = n_s.value
+    _rng = np.random.default_rng(1)
+    _ph = _rng.uniform(0, 2 * np.pi, size=(4000, _N))
+    _rand = float(np.mean(np.abs(np.exp(1j * _ph).sum(axis=1)) ** 2))
+    mo.md(
+        f"""
+        - all {_N} waves **in step**: brightness $N^2$ = **{_N ** 2}**
+        - all {_N} with **random phases**: brightness about $N$ = **{_rand:.1f}**
+          (averaged over 4000 random draws)
+
+        Random phases add up brightness; in-step waves add up *fields*, which is why a
+        laser can be so much more intense than a lamp of the same total power spread over
+        the same spot.
+        """
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Back to Fermat: why the stationary path?
+
+    In the first lesson, light went from A to B by a path where the travel time is
+    *stationary*. The field picture says why.
+
+    Imagine every possible crossing point $x$ on the surface. Each one carries a
+    contribution to the field at B, and the contribution arrives with a timing set by
+    the path's travel time $T(x)$. The graph below plots each contribution's value at B
+    (as $\cos(2\pi cT/\lambda)$) for every crossing point, and below it the running sum.
+
+    Where $T(x)$ is flat (at the stationary path), neighbouring crossing points arrive
+    together, so their contributions add. Everywhere else, the timing changes quickly
+    from one crossing point to the next, and the contributions alternate up and down and
+    cancel. Make the wavelength smaller and the cancelling gets stronger: the lines of
+    geometric optics appear.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    lam_s = mo.ui.slider(0.01, 0.2, step=0.01, value=0.05, label="wavelength (same units as the geometry)", show_value=True)
+    lam_s
+    return (lam_s,)
+
+
+@app.cell
+def _(GREEN, MUTED, YELLOW, lam_s, np, plt):
+    _n1, _n2, _h1, _h2, _D = 1.0, 1.5, 1.0, 1.0, 2.0
+    _x = np.linspace(-2, 4, 6001)
+    _L = _n1 * np.sqrt(_x**2 + _h1**2) + _n2 * np.sqrt((_D - _x) ** 2 + _h2**2)
+    _xs = _x[np.argmin(_L)]
+    _contrib = np.cos(2 * np.pi * _L / lam_s.value)
+    _run = np.cumsum(_contrib) * (_x[1] - _x[0])
+    _fig, (_a1, _a2) = plt.subplots(2, 1, figsize=(9, 4.4), sharex=True)
+    _a1.plot(_x, _contrib, color=GREEN, lw=0.8)
+    _a1.axvline(_xs, color=YELLOW, lw=2, alpha=0.8)
+    _a1.set_ylabel("contribution at B")
+    _a2.plot(_x, _run, color=GREEN, lw=2)
+    _a2.axvline(_xs, color=YELLOW, lw=2, alpha=0.8)
+    _a2.set_ylabel("running sum")
+    _a2.set_xlabel("crossing point x   (yellow line: the stationary path)")
+    _fig.tight_layout()
+    plt.close(_fig)
+    _fig
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    The running sum changes sharply around the yellow line and then barely moves: nearly
+    everything that reaches B comes from crossing points near the stationary path. (The
+    wiggles at the far ends come from stopping the sum there.) That is Fermat's principle,
+    seen from the field's side.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Why an opening changes the direction
+
+    Back in the dark room: why does a thin slit make the stripe wider? Here is the
+    mechanism.
+
+    The field obeys the **wave equation**,
+
+    $$
+    \frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
+    $$
+
+    The symbol $\nabla^2$ (the **Laplacian**) measures how much the field at a point
+    differs from the average of its neighbours, in all three directions. So the rule
+    says: **each point is driven by its difference from its neighbours.** (For a single
+    frequency this becomes the **Helmholtz equation**; stepping the rule forward on a
+    grid is the **finite-difference time-domain**, or **FDTD**, method.)
+
+    - **Inside a wide beam,** a point's sideways neighbours have the same value as it
+      does. There is no difference, so nothing pushes the field sideways. The beam goes
+      straight.
+    - **At an opening,** a point just outside has an oscillating neighbour inside and
+      nothing on the other side. Now there *is* a difference, so the field is pushed
+      sideways, and the light spreads.
+
+    A sharper variation across the beam gives a larger sideways push. A variation that
+    repeats every distance $d$ spreads by $\sin\theta = \lambda/d$. For a slit of width
+    $a$, the first dark direction is
+
+    $$
+    \sin\theta = \frac{\lambda}{a} .
+    $$
+
+    A narrower opening gives a wider spread. This is also why light cannot stay narrower
+    than about a wavelength.
+
+    Below, the wave equation is stepped on a grid. A wave arrives from the left at a wall
+    with an opening. We watch three probe points behind the wall and plot the swing of the
+    field along a line behind it. Try different widths.
+    """)
+    return
+
+
+@app.cell
+def _(np):
+    _cache = {}
+
+    def run_slit(a_over_lam, lam=8, nx=210, ny=240, wx=70, px=180, steps=640):
+        key = (a_over_lam, lam, nx, ny, wx, px, steps)
+        if key in _cache:
+            return _cache[key]
+        c2 = 0.25                      # (c dt / dx)^2, with dt = dx / (2c)
+        w = 2 * np.pi * 0.5 / lam      # phase advance per step
+        xs = 30
+        u = np.zeros((nx, ny), np.float32)
+        up = u.copy()
+        s = np.zeros((nx, ny), np.float32)
+        edge = 24
+        for k in range(edge):
+            v = 0.12 * ((edge - k) / edge) ** 2
+            s[k, :] = np.maximum(s[k, :], v)
+            s[nx - 1 - k, :] = np.maximum(s[nx - 1 - k, :], v)
+            s[:, k] = np.maximum(s[:, k], v)
+            s[:, ny - 1 - k] = np.maximum(s[:, ny - 1 - k], v)
+        keep = 1 - s
+        wall = np.zeros((nx, ny), bool)
+        wall[wx:wx + 3, :] = True
+        a = int(round(a_over_lam * lam))
+        y0 = ny // 2
+        wall[wx:wx + 3, y0 - a // 2:y0 - a // 2 + a] = False
+        D = px - wx
+        pred = D * np.tan(np.arcsin(1 / a_over_lam))
+        y_tr = [y0, y0 + int(round(pred / 2)), y0 + int(round(pred))]
+        period = int(round(2 * np.pi / w))
+        rec_from = steps - 3 * period
+        lo = np.full(ny, 1e9, np.float32)
+        hi = np.full(ny, -1e9, np.float32)
+        traces = []
+        for n in range(steps):
+            lap = np.zeros_like(u)
+            lap[1:-1, 1:-1] = (u[2:, 1:-1] + u[:-2, 1:-1] + u[1:-1, 2:] + u[1:-1, :-2]
+                               - 4 * u[1:-1, 1:-1])
+            un = 2 * u - up + c2 * lap
+            un[xs, :] += 0.5 * np.sin(w * n)
+            un *= keep
+            un[wall] = 0
+            up = u * keep
+            u = un
+            if n >= rec_from:
+                col = u[px, :]
+                lo = np.minimum(lo, col)
+                hi = np.maximum(hi, col)
+                traces.append([u[px, y] for y in y_tr])
+        out = {
+            "swing": (hi - lo) / 2,
+            "traces": np.array(traces),
+            "y_tr": y_tr,
+            "y0": y0,
+            "pred": pred,
+            "wall": (wx, a, ny),
+            "px": px,
+            "period_steps": period,
+            "lam": lam,
+        }
+        _cache[key] = out
+        return out
+
+    return (run_slit,)
+
+
+@app.cell
+def _(mo):
+    a_s = mo.ui.slider(2.0, 4.0, step=0.5, value=3.0, label="opening width a (in wavelengths)",
+                       show_value=True, debounce=True)
+    a_s
+    return (a_s,)
+
+
+@app.cell
+def _(GREEN, MUTED, YELLOW, a_s, np, plt, run_slit):
+    _r = run_slit(a_s.value)
+    _y0, _pred, _lam = _r["y0"], _r["pred"], _r["lam"]
+    _wx, _a, _ny = _r["wall"]
+    _px = _r["px"]
+    _fig, (_a0, _a1, _a2) = plt.subplots(1, 3, figsize=(11.5, 3.4), gridspec_kw={"width_ratios": [0.8, 1.3, 1.3]})
+
+    # setup sketch
+    _a0.plot([0, 0], [0, _ny], color=MUTED, lw=0)
+    _gap_lo, _gap_hi = _y0 - _a / 2, _y0 + _a / 2
+    _a0.plot([_wx, _wx], [0, _gap_lo], color=MUTED, lw=4)
+    _a0.plot([_wx, _wx], [_gap_hi, _ny], color=MUTED, lw=4)
+    _a0.annotate("", xy=(_wx - 6, _y0), xytext=(8, _y0), arrowprops=dict(arrowstyle="->", color=YELLOW, lw=2))
+    _a0.text(10, _y0 + 8, "wave in", color=MUTED, fontsize=8)
+    _a0.axvline(_px, color=GREEN, lw=1, ls=":")
+    for _i, _yy in enumerate(_r["y_tr"]):
+        _a0.plot([_px], [_yy], "o", color=[GREEN, YELLOW, MUTED][_i], mec=GREEN, ms=8)
+        _a0.text(_px + 5, _yy - 4, f"P{_i + 1}", color=MUTED, fontsize=8)
+    _a0.set_xlim(0, 210)
+    _a0.set_ylim(0, _ny)
+    _a0.set_aspect("equal")
+    _a0.axis("off")
+    _a0.set_title("setup (top view)", color=MUTED, fontsize=10)
+
+    # probe waveforms
+    _tt = np.arange(_r["traces"].shape[0]) * 0.5 / _lam   # time in periods
+    for _i in range(3):
+        _a1.plot(_tt, _r["traces"][:, _i], color=[GREEN, YELLOW, MUTED][_i], lw=2 if _i == 0 else 1.6, label=f"P{_i + 1}")
+    _a1.axhline(0, color=MUTED, lw=0.5)
+    _a1.set_xlabel("time (periods)")
+    _a1.set_ylabel("field value")
+    _a1.set_title("field over time at three points", color=MUTED, fontsize=10)
+    _a1.legend(frameon=False, fontsize=8, loc="upper center", ncol=3)
+    _a1.set_ylim(-1.3, 1.7)
+
+    # swing profile
+    _y = np.arange(_ny) - _y0
+    _sw = _r["swing"]
+    _m = np.abs(_y) <= 110
+    _a2.plot(_y[_m], _sw[_m] / _sw.max(), color=GREEN, lw=2)
+    for _s in (-1, 1):
+        _a2.axvline(_s * _pred, color=YELLOW, lw=1.8, ls="--")
+    _a2.set_xlabel("sideways position behind the opening (cells)")
+    _a2.set_ylabel("swing, relative to the largest")
+    _a2.set_title(r"swing of the field; dashed: $\sin\theta=\lambda/a$", color=MUTED, fontsize=10)
+    _fig.tight_layout()
+    plt.close(_fig)
+    _fig
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    The dashed lines are the first dark directions predicted by $\sin\theta = \lambda/a$,
+    and the simulation, which only knows the neighbour rule, puts its first dips close to
+    them. Narrow the opening and the whole pattern widens. At P3 (the first dark spot) the
+    field is nearly still.
+
+    ## Rays or fields? It depends on size
+
+    The same field gives straight lines or spreading patterns depending on one comparison:
+    the size of what the light meets against its wavelength $\lambda$. For objects much
+    bigger than $\lambda$ (a window, a lens a few centimetres across), the spread
+    $\lambda/a$ is tiny, and straight lines are an excellent description. For objects
+    near $\lambda$ in size, the spread is large and only the field picture works. The
+    smallest spot light can be focused to is about $\lambda/(2\sin\theta)$, roughly 200 nm
+    for visible light, the Abbe limit.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Aberration
+
+    A lens or a mirror that focuses light has a job: make every path from a point to
+    its image have the same travel time. That is Fermat's principle again, and it is also
+    the field's condition: **a focus is a point where the fields from all paths arrive in
+    step.**
+
+    **Aberration is when they don't.** If paths through different parts of the lens differ
+    in travel time by a sizeable fraction of a period, their contributions no longer add up
+    at the focus, and the spot blurs. As a rule of thumb, an image stays sharp while the
+    path lengths differ by less than about a quarter of a wavelength.
+
+    **A spherical mirror** shows it. Its paraxial focus is only exact for rays close to the
+    axis. Rays farther out take a slightly different time to reach the same point. The graph
+    shows that difference, in wavelengths, against how far from the axis the ray hits
+    (mirror radius 200 mm, green light). The shaded band is the quarter-wavelength rule.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    ap_s = mo.ui.slider(1, 15, step=0.5, value=8, label="aperture radius (mm)", show_value=True)
+    ap_s
+    return (ap_s,)
+
+
+@app.cell
+def _(GREEN, MUTED, YELLOW, ap_s, mo, np, plt):
+    _R = 200.0       # mm
+    _lam_mm = 550e-6  # mm
+    _h = np.linspace(0, 15, 600)
+    _z = _R - np.sqrt(_R**2 - _h**2)
+    _dl = -_z + np.sqrt((_R / 2 - _z) ** 2 + _h**2) - _R / 2     # path difference vs the axis ray, mm
+    _dl_w = _dl / _lam_mm
+
+    _H = ap_s.value
+    _hh = np.linspace(0, _H, 2000)
+    _zz = _R - np.sqrt(_R**2 - _hh**2)
+    _dd = -_zz + np.sqrt((_R / 2 - _zz) ** 2 + _hh**2) - _R / 2
+    _amp = np.abs(np.trapezoid(np.exp(2j * np.pi * _dd / _lam_mm) * _hh, _hh)) / (_H**2 / 2)
+    _strehl = _amp**2
+
+    _fig, _ax = plt.subplots(figsize=(8.5, 3.2))
+    _ax.axhspan(-0.25, 0.25, color=YELLOW, alpha=0.25, label="within λ/4")
+    _ax.plot(_h, _dl_w, color=GREEN, lw=2)
+    _ax.axvline(_H, color=MUTED, lw=1, ls="--")
+    _ax.set_xlabel("distance of the ray from the axis (mm)")
+    _ax.set_ylabel("path difference (wavelengths)")
+    _ax.legend(frameon=False, loc="upper left", fontsize=8)
+    _fig.tight_layout()
+    plt.close(_fig)
+    mo.vstack([
+        _fig,
+        mo.md(
+            f"""
+            With an aperture radius of **{_H:g} mm**, the outermost ray is
+            **{abs(_dd[-1]) / _lam_mm:.2f} wavelengths** off. The fields from the whole aperture,
+            added at the paraxial focus, give **{_strehl * 100:.0f}%** of the brightness a perfect
+            mirror would give.
+            """
+        ),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Chromatic aberration** comes from the glass itself. Glass slows different colours by
+    different amounts, so the lens bends each colour slightly differently, and each colour
+    reaches its in-step condition at its own focus. The field of each colour adds up
+    perfectly, but at a different place.
+    """)
+    return
+
+
+@app.cell
+def _(BROWN, GREEN, MUTED, plt, np):
+    # Cauchy approximation for a common crown glass (BK7-like): n = A + B / lambda^2 (lambda in micrometres)
+    _A, _B = 1.5046, 0.0042
+    _f0 = 100.0
+    _n_d = _A + _B / 0.5876**2
+    _cols = [("blue (450 nm)", 0.450, "#6a4c93"), ("green (550 nm)", 0.550, GREEN), ("red (650 nm)", 0.650, BROWN)]
+    _fig, _ax = plt.subplots(figsize=(8.5, 1.9))
+    _fs = []
+    for _nm, _w, _c in _cols:
+        _n = _A + _B / _w**2
+        _f = _f0 * (_n_d - 1) / (_n - 1)
+        _fs.append(_f)
+        _ax.plot([_f], [0], "o", color=_c, ms=12)
+        _ax.text(_f, 0.5, _nm, color=_c, ha="center", fontsize=8)
+    _ax.hlines(0, min(_fs) - 0.4, max(_fs) + 0.4, color=MUTED, lw=1)
+    _ax.set_ylim(-0.6, 1.2)
+    _ax.set_yticks([])
+    _ax.spines["left"].set_visible(False)
+    _ax.set_xlabel("focus position along the axis (mm), thin lens of 100 mm focal length")
+    _fig.tight_layout()
+    plt.close(_fig)
+    _fig
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    Diffraction (the opening effect) and chromatic aberration are different things: a perfect
+    lens still has a smallest spot because of diffraction, and a lens made of glass that
+    treated every colour alike would still show spherical aberration if its surface were
+    wrong. Each gets its own page later. For now, the one idea: **a focus is the place where
+    the fields arrive in step, and aberration is when they don't.**
+
+    ## Recap
+
+    - **The field is what light is.** A quantity with a value at every point in space,
+      which can change in time.
+    - **The wavy line** says what the field is doing along a path, as a snapshot in space
+      or a recording in time.
+    - **The straight line** says where its energy goes. It works when what the light meets
+      is much bigger than the wavelength.
+    - **Where the line fails** (openings, tiny objects, focusing), the neighbour rule of the
+      wave equation spreads the field, and the fields from different paths adding up in or
+      out of step decide the result.
+
+    How the field's energy arrives in lumps, one at a time, is the next lesson.
+    """)
+    return
+
+
+if __name__ == "__main__":
+    app.run()
