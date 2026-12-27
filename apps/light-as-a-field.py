@@ -59,18 +59,30 @@ def _(mo):
     produce that. So if light is not just rays marching along straight lines,
     what is it?
 
+    ## Is light a wave?
+
+    Young thought so. Waves can add together: where two crests arrive together
+    they make a bigger one, and where a crest meets a trough they cancel. Light
+    from the two openings arrives at the screen as two such waves. Where they
+    meet crest to crest, the screen is bright; where they meet crest to trough,
+    it goes dark. Independent straight rays can't cancel each other out, but
+    waves can.
+
+    Still, a wave is always a wave *of* something. Something has to rise and
+    fall as it passes through. So the real question becomes: what is rising and
+    falling?
+
     ## What is at every point?
 
-    Young's bands show that light is not only on the lines. At every point of
-    the space between the openings and the screen, something is happening.
+    A **field** is a quantity that has a value at every point in space, and
+    that value can change in time. The temperature in a room is one example:
+    each point has a number. An **electric field** is the same kind of idea,
+    except each point carries an arrow with both strength and direction (and
+    for light, it is paired with a magnetic field).
 
-    A **field** is a quantity that has a value at every point in space, and the
-    value can change in time. The temperature in a room is one: each point has
-    a number. The **electric field** is the same kind of thing, except each
-    point has an arrow, a strength and a direction.
-
-    **The field is what light is.** It is not a thin line, and it is not a thin
-    wave.
+    So what rises and falls is the field itself: at every point in space, its
+    arrow grows, shrinks and flips direction. Light is not a line, straight or
+    wavy. It is the field, rising and falling at every point.
 
     A point here is a mathematical point: it has no size. Choosing a point does
     not use up any space, just as the temperature at a point in the room does not.
