@@ -252,12 +252,12 @@ def _(mo):
 
     Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. The left side gives $v^2 f''$ and the right side gives $c^2 f''$. They agree only when $v = c$. So the rule allows a pattern to travel, and it fixes the speed: $c$ in vacuum, and $c/n$ in glass.
 
-    **And the straight line?** For a laser beam, the field's energy flows in one direction, and the line marks that direction. It is not a single thin ray of light, but a label for where the energy goes. The picture applies to a source that emits a narrow, nearly parallel beam, and only when the beam and everything it meets are much larger than the wavelength. In that limit the field picture simplifies to straight lines.
+**And the straight line?** For a narrow, nearly parallel beam, such as a laser beam, the field's energy flows in one direction, and its path can be drawn as a straight line. In that limit, the field picture simplifies to straight lines.
 
-    So the wavy line and the straight line answer two different questions:
+So the wavy line and the straight line answer two different questions:
 
-    - **Wave optics:** what is the field doing along this path?
-    - **Ray optics:** where is the energy going?
+- **Wave optics:** what is the field doing along this path?
+- **Ray optics:** where is the energy going?
     """)
     return
 
