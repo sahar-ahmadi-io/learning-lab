@@ -377,17 +377,20 @@ def _(mo):
 
     In the [first lesson](../fermat/), light went from A to B by a path where the travel time is
     *stationary*. The field picture says why.
+    Imagine every possible crossing point $x$ on the surface. Each one carries a 
+    contribution to the field at B, and the contribution arrives with a phase set by 
+    the path's travel time $T(x)$. The graph below plots each contribution's value at 
+    B (as $\cos(2\pi cT/\lambda)$) for every crossing point, and below it the running sum. 
+    This is a simplified model: every path is given a wave of the same size.
 
-    Imagine every possible crossing point $x$ on the surface. Each one carries a
-    contribution to the field at B, and the contribution arrives with a timing set by
-    the path's travel time $T(x)$. The graph below plots each contribution's value at B
-    (as $\cos(2\pi cT/\lambda)$) for every crossing point, and below it the running sum.
 
-    Where $T(x)$ is flat (at the stationary path), neighbouring crossing points arrive
-    together, so their contributions add. Everywhere else, the timing changes quickly
-    from one crossing point to the next, and the contributions alternate up and down and
-    cancel. Make the wavelength smaller and the cancelling gets stronger: the lines of
-    geometric optics appear.
+
+    Where $T(x)$ is flat (at the stationary path), neighbouring crossing points arrive 
+    almost in phase, so their contributions add. Elsewhere, the phase changes quickly 
+    from one crossing point to the next, and the contributions cancel. 
+    Make the wavelength smaller and the region that counts narrows towards a single path: 
+    the ray of geometric optics.
+
     """)
     return
 
@@ -424,10 +427,11 @@ def _(GREEN, MUTED, YELLOW, lam_s, np, plt):
 @app.cell
 def _(mo):
     mo.md(r"""
-    The running sum changes sharply around the yellow line and then barely moves: nearly
-    everything that reaches B comes from crossing points near the stationary path. (The
-    wiggles at the far ends come from stopping the sum there.) That is Fermat's principle,
-    seen from the field's side.
+    The running sum makes its big step around the yellow line. 
+    Elsewhere it only wiggles about a level, as each rise is cancelled by the next fall. 
+    What reaches B comes mainly from crossing points near the stationary path. 
+    That is Fermat's principle, seen from the field's side.
+
     """)
     return
 
