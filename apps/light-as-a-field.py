@@ -240,24 +240,24 @@ def _(GREEN, MUTED, YELLOW, np, plt, t_s, x_s):
 @app.cell
 def _(mo):
     mo.md(r"""
-    **What "travelling" means:** Move the time slider. The pattern in the left graph shifts forward: each value now appears a little further along the path. The dot never moves sideways, because at every point the field only rises and falls in place. No piece of the field is carried along. What travels is the pattern, and with it the energy.
+    **What "travelling" means:** Move the time slider. The pattern in the left graph shifts forward: each value now appears a little further along the path. The dot itself stays in place. At every point the field only rises and falls where it is, and no piece of the field is carried along. What travels is the pattern.
 
-    **Then what is "wave"?** It is not an object. It names how the field behaves: how the field changes at one point depends on its neighbours, so a change at one place shows up at the next place a moment later, and then the next. Light is the field, and the field behaves as a wave by obeying the wave equation,
+    **Then what is "wave"?** It is not an object. It names how the field behaves: the change at one point depends on the field at its neighbours, so a change at one place reaches the next place a moment later, and then the next. Light is the field, and it behaves as a wave by obeying the wave equation,
 
     $$
     \frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
     $$
 
-    James Clerk Maxwell showed in 1865 that his equations for the electric and magnetic fields lead to this equation, with a speed $c$ matching the measured speed of light. Heinrich Hertz confirmed it in experiments between 1886 and 1888.
+    James Clerk Maxwell's 1865 theory of electromagnetism leads to this equation, and the speed it gives matches the measured speed of light. Heinrich Hertz confirmed the existence of these waves in experiments between 1886 and 1888.
 
-    Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. The left side gives $v^2 f''$ and the right side gives $c^2 f''$. They agree only when $v = c$. So the rule allows a pattern to travel, and it fixes the speed: $c$ in vacuum, and $c/n$ in glass.
+    Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. The left side gives $v^2 f''$ and the right side gives $c^2 f''$. They agree only when $v = c$. So the equation allows a pattern to travel, and it fixes the speed: $c$ in vacuum, and $c/n$ in a material with refractive index $n$.
 
-**And the straight line?** For a narrow, nearly parallel beam, such as a laser beam, the field's energy flows in one direction, and its path can be drawn as a straight line. In that limit, the field picture simplifies to straight lines.
+    **And the straight line?** For a narrow, nearly parallel beam, such as a laser beam, the field's energy flows in one direction, and its path can be drawn as a straight line. In that limit, the field picture simplifies to straight lines.
 
-So the wavy line and the straight line answer two different questions:
+    So the wavy line and the straight line answer two different questions:
 
-- **Wave optics:** what is the field doing along this path?
-- **Ray optics:** where is the energy going?
+    - **Wave optics:** what is the field doing along this path?
+    - **Ray optics:** where is the energy going?
     """)
     return
 
