@@ -256,8 +256,8 @@ def _(mo):
 
     So the wavy line and the straight line answer two different questions:
 
-        - **Wave optics:** what is the field doing along this path?
-        - **Ray optics:** where is the energy going?
+    - **Wave optics:** what is the field doing along this path?
+    - **Ray optics:** where is the energy going?
     """)
     return
 
@@ -270,20 +270,20 @@ def _(mo):
     Take one point in space and watch the field there. An atom emits light only while it is excited, and after a short time $\tau$ it has released its energy and goes silent. At a fixed point, the field is therefore a burst of oscillation lasting $\tau$, then nothing.
 
     The burst does not stay at that point. It moves away from the source at speed $c$. Put the source at $z = 0$ and start the emission at $t = 0$. At time $t$, the front of the burst is at $z = c\,t$, and its back is at $c\,(t - \tau)$. The burst fills the stretch between them, so its length is
-            $$L = c\,\tau .$$
+    $$L = c\,\tau .$$
     Front and back move at the same speed, so the length does not change as the burst travels. The piece of wave is called a wave train. Its length $L$ sets the coherence length: the distance over which one train keeps a single phase.
 
     Within the train, the phase advances at a steady rate along the path: a point a distance $z$ further on lags the source by the time $z/c$. The train ends where the emission stops, and the next train starts with a new phase, unrelated to the one before. Two parts of a beam interfere clearly only when their path difference is smaller than $L$. Beyond that, the phases no longer line up, and the fringes fade.
 
     In a beam of cross-section $A$, the area the beam covers perpendicular to its direction, one train fills a cylinder of volume
-            $$V = A\,L = A\,c\,\tau .$$
+    $$V = A\,L = A\,c\,\tau .$$
 
     The length of a train depends on the source. For an atom it is set by how long the atom stays excited.
 
     For sunlight, τ is no longer the emission time of one atom. It is set by the spread of wavelengths in the light: a broader spectrum gives a shorter coherence time. The published values for the coherence time of sunlight vary widely, from 0.6 fs to tens of femtoseconds. Ricketti, Gauger and Fedrizzi measured it in Edinburgh with a Michelson interferometer, for sunlight filtered by the atmosphere and the measuring apparatus. Their two values differ in how they measure the width of the coherence function, which shows how strongly the field stays correlated with itself after a delay. The two values below come from the same measurement:
 
-        - With Wolf's definition of width, $\tau = 1.12 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.34\,\mu\text{m}$.
-        - With Mandel's definition of width, $\tau = 1.08 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.32\,\mu\text{m}$.
+    - With Wolf's definition of width, $\tau = 1.12 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.34\,\mu\text{m}$.
+    - With Mandel's definition of width, $\tau = 1.08 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.32\,\mu\text{m}$.
 
     Both values come from Ricketti, Gauger and Fedrizzi, *Scientific Reports* 12, 5438 (2022). Any coherence time should be quoted together with its definition.
 
