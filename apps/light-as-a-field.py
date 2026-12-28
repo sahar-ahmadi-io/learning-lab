@@ -242,22 +242,22 @@ def _(mo):
     mo.md(r"""
     **What "travelling" means:** Move the time slider. The pattern in the left graph shifts forward: each value now appears a little further along the path. The dot never moves sideways, because at every point the field only rises and falls in place. No piece of the field is carried along. What travels is the pattern, and with it the energy.
 
-**Then what is "wave"?** It is not an object. It names how the field behaves: how the field changes at one point depends on its neighbours, so a change at one place shows up at the next place a moment later, and then the next. Light is the field, and the field behaves as a wave by obeying the wave equation,
+    **Then what is "wave"?** It is not an object. It names how the field behaves: how the field changes at one point depends on its neighbours, so a change at one place shows up at the next place a moment later, and then the next. Light is the field, and the field behaves as a wave by obeying the wave equation,
 
-$$
-\frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
-$$
+    $$
+    \frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
+    $$
 
-James Clerk Maxwell showed in 1865 that his equations for the electric and magnetic fields lead to this equation, with a speed $c$ matching the measured speed of light. Heinrich Hertz confirmed it in experiments between 1886 and 1888.
+    James Clerk Maxwell showed in 1865 that his equations for the electric and magnetic fields lead to this equation, with a speed $c$ matching the measured speed of light. Heinrich Hertz confirmed it in experiments between 1886 and 1888.
 
-Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. The left side gives $v^2 f''$ and the right side gives $c^2 f''$. They agree only when $v = c$. So the rule allows a pattern to travel, and it fixes the speed: $c$ in vacuum, and $c/n$ in glass.
+    Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. The left side gives $v^2 f''$ and the right side gives $c^2 f''$. They agree only when $v = c$. So the rule allows a pattern to travel, and it fixes the speed: $c$ in vacuum, and $c/n$ in glass.
 
-**And the straight line?** For a laser beam, the field's energy flows in one direction, and the line marks that direction. It is not a single thin ray of light, but a label for where the energy goes. The picture applies to a source that emits a narrow, nearly parallel beam, and only when the beam and everything it meets are much larger than the wavelength. In that limit the field picture simplifies to straight lines.
+    **And the straight line?** For a laser beam, the field's energy flows in one direction, and the line marks that direction. It is not a single thin ray of light, but a label for where the energy goes. The picture applies to a source that emits a narrow, nearly parallel beam, and only when the beam and everything it meets are much larger than the wavelength. In that limit the field picture simplifies to straight lines.
 
-So the wavy line and the straight line answer two different questions:
+    So the wavy line and the straight line answer two different questions:
 
-- **Wave optics:** what is the field doing along this path?
-- **Ray optics:** where is the energy going?
+        - **Wave optics:** what is the field doing along this path?
+        - **Ray optics:** where is the energy going?
     """)
     return
 
@@ -265,19 +265,28 @@ So the wavy line and the straight line answer two different questions:
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Light is never a single wave, and it has size
+    ## Light comes in wave trains
 
-    The wavy line is drawn endless and perfect. Real light is not. A source emits
-    for a short time $\Delta t$ and then stops, so the field exists as a stretch of
-    wave, a **wave train**, of length
+    Take one point in space and watch the field there. An atom emits light only while it is excited, and after a short time $\tau$ it has released its energy and goes silent. At a fixed point, the field is therefore a burst of oscillation lasting $\tau$, then nothing.
 
-    $$
-    L = c\,\Delta t .
-    $$
+    The burst does not stay at that point. It moves away from the source at speed $c$. Put the source at $z = 0$ and start the emission at $t = 0$. At time $t$, the front of the burst is at $z = c\,t$, and its back is at $c\,(t - \tau)$. The burst fills the stretch between them, so its length is
+            $$L = c\,\tau .$$
+    Front and back move at the same speed, so the length does not change as the burst travels. The piece of wave is called a wave train. Its length $L$ sets the coherence length: the distance over which one train keeps a single phase.
 
-    Before and after that stretch, the source was not emitting. This length is
-    called the **coherence length**. The numbers differ a lot between sources
-    (typical values; real ones vary).
+    Within the train, the phase advances at a steady rate along the path: a point a distance $z$ further on lags the source by the time $z/c$. The train ends where the emission stops, and the next train starts with a new phase, unrelated to the one before. Two parts of a beam interfere clearly only when their path difference is smaller than $L$. Beyond that, the phases no longer line up, and the fringes fade.
+
+    In a beam of cross-section $A$, the area the beam covers perpendicular to its direction, one train fills a cylinder of volume
+            $$V = A\,L = A\,c\,\tau .$$
+
+    The length of a train depends on the source. For an atom it is set by how long the atom stays excited.
+
+    For sunlight, τ is no longer the emission time of one atom. It is set by the spread of wavelengths in the light: a broader spectrum gives a shorter coherence time. The published values for the coherence time of sunlight vary widely, from 0.6 fs to tens of femtoseconds. Ricketti, Gauger and Fedrizzi measured it in Edinburgh with a Michelson interferometer, for sunlight filtered by the atmosphere and the measuring apparatus. Their two values differ in how they measure the width of the coherence function, which shows how strongly the field stays correlated with itself after a delay. The two values below come from the same measurement:
+
+        - With Wolf's definition of width, $\tau = 1.12 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.34\,\mu\text{m}$.
+        - With Mandel's definition of width, $\tau = 1.08 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.32\,\mu\text{m}$.
+
+    Both values come from Ricketti, Gauger and Fedrizzi, *Scientific Reports* 12, 5438 (2022). Any coherence time should be quoted together with its definition.
+
     """)
     return
 
@@ -359,18 +368,7 @@ def _(BROWN, GREEN, MUTED, YELLOW, dia_s, mo, np, plt, src_d):
 @app.cell
 def _(mo):
     mo.md(r"""
-    Light from a source is a stream of such trains, one after another and side by
-    side, each with its own start, end and phase. That is why real light is never
-    a single wave.
-
-    **A wave has two sizes.** The *wavelength* is the spacing of the oscillation
-    along the direction of travel. The *width* is how far the field extends across
-    it. A single atom's field spreads over a whole growing shell around it. A laser
-    beam is about a millimetre wide, which is thousands of wavelengths. The region
-    light fills has a volume: length along, width across.
-
-    And the width has a limit: **light cannot stay narrower than about a wavelength
-    without spreading.** Why, we'll see in the section on openings.
+    For this measured sunlight, one wave train is about 0.34 µm long, or about 0.6 wavelengths of green light. In a 5 mm beam, the region one train fills is about 0.007 mm³.
     """)
     return
 
