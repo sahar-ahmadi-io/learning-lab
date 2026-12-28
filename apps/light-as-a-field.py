@@ -424,7 +424,31 @@ def _(GREEN, MUTED, YELLOW, lam_s, np, plt):
     plt.close(_fig)
     _fig
     return
+@app.cell
+def _(mo):
+    mo.accordion({
+        "How this graph is computed": mo.md(r"""
+        Light starts at A in a medium with refractive index $n = 1$, crosses a flat
+        surface at position $x$, and reaches B in a medium with $n = 1.5$.
 
+        For each of 6,001 crossing points between $x = -2$ and $x = 4$:
+
+        1. The **optical path length** of the whole trip from A to $x$ to B is found:
+           $cT(x) = 1 \times \mathrm{A}x + 1.5 \times x\mathrm{B}$. Here A is 1 unit
+           above the surface at $x = 0$, and B is 1 unit below it at $x = 2$.
+        2. The **contribution** is the value of the wave arriving at B at the moment
+           the wave at A is at a crest: $\cos(2\pi\, cT(x)/\lambda)$, where $\lambda$
+           is the wavelength in vacuum. $cT/\lambda$ counts the wavelengths along the
+           path, and only the leftover fraction of a wavelength changes the value.
+           
+        The **running sum** adds the contributions from left to right, each multiplied
+        by the spacing between points, so the result does not depend on how many
+        points are used.
+
+        The argument follows [Feynman, Lectures on Physics, Vol. I, ch. 26](https://www.feynmanlectures.caltech.edu/I_26.html).
+        """)
+    })
+    return
 
 @app.cell
 def _(mo):
