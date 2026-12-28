@@ -267,26 +267,15 @@ def _(mo):
     mo.md(r"""
     ## Light comes in wave trains
 
-    Take one point in space and watch the field there. An atom emits light only while it is excited, and after a short time $\tau$ it has released its energy and goes silent. At a fixed point, the field is therefore a burst of oscillation lasting $\tau$, then nothing.
+    Take one point in space and watch the field there. An atom emits light only while it is excited, and after a short time $\tau$ it has released its energy. At that point, the field is therefore a burst of oscillation lasting $\tau$.
 
-    The burst does not stay at that point. It moves away from the source at speed $c$. Put the source at $z = 0$ and start the emission at $t = 0$. At time $t$, the front of the burst is at $z = c\,t$, and its back is at $c\,(t - \tau)$. The burst fills the stretch between them, so its length is
+    The burst moves away from the source at speed $c$, so it covers a length
     $$L = c\,\tau .$$
-    Front and back move at the same speed, so the length does not change as the burst travels. The piece of wave is called a wave train. Its length $L$ sets the coherence length: the distance over which one train keeps a single phase.
+    This piece of wave is called a wave train. Within one train the phase advances steadily along the path. The next train starts with a new phase, unrelated to the one before. $L$ is called the coherence length.
 
-    Within the train, the phase advances at a steady rate along the path: a point a distance $z$ further on lags the source by the time $z/c$. The train ends where the emission stops, and the next train starts with a new phase, unrelated to the one before. Two parts of a beam interfere clearly only when their path difference is smaller than $L$. Beyond that, the phases no longer line up, and the fringes fade.
+    This limits interference. If light is split into two paths and brought together again, clear fringes appear only when the two path lengths differ by less than about $L$. With a larger difference, one train meets a different train, and the fringes fade.
 
-    In a beam of cross-section $A$, the area the beam covers perpendicular to its direction, one train fills a cylinder of volume
-    $$V = A\,L = A\,c\,\tau .$$
-
-    The length of a train depends on the source. For an atom it is set by how long the atom stays excited.
-
-    For sunlight, τ is no longer the emission time of one atom. It is set by the spread of wavelengths in the light: a broader spectrum gives a shorter coherence time. The published values for the coherence time of sunlight vary widely, from 0.6 fs to tens of femtoseconds. Ricketti, Gauger and Fedrizzi measured it in Edinburgh with a Michelson interferometer, for sunlight filtered by the atmosphere and the measuring apparatus. Their two values differ in how they measure the width of the coherence function, which shows how strongly the field stays correlated with itself after a delay. The two values below come from the same measurement:
-
-    - With Wolf's definition of width, $\tau = 1.12 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.34\,\mu\text{m}$.
-    - With Mandel's definition of width, $\tau = 1.08 \pm 0.04$ fs, giving a coherence length $c\tau \approx 0.32\,\mu\text{m}$.
-
-    Both values come from Ricketti, Gauger and Fedrizzi, *Scientific Reports* 12, 5438 (2022).
-
+    Sunlight is at the short end. Because it mixes a broad range of wavelengths, its phase stays predictable for only about a femtosecond, a coherence length of less than a micrometre ([Ricketti et al., 2022](https://doi.org/10.1038/s41598-022-08693-0)).
     """)
     return
 
@@ -294,12 +283,12 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Adding fields
+    ## When two waves meet
 
-    When light from two places arrives at the same point, the fields **add**, point
-    by point, only where they overlap. What the sum looks like depends on whether the
-    two are *in step* (crests together) or *out of step* (one's crest meets the
-    other's trough).
+    When light from two places arrives at the same point, the fields **add**, point 
+    by point, only where they overlap. What the sum looks like depends on the *phase difference*:
+    how far one wave is shifted from the other. The waves are *in phase* when their crests arrive 
+    together (0°), and *out of phase* when a crest meets a trough (180°).
 
     Your eye cannot follow the field's rise and fall; it responds to the **size of
     the swing**, averaged in time (strictly, to the average of the field squared,
@@ -339,7 +328,7 @@ def _(GREEN, MUTED, YELLOW, np, phase_s, plt):
     _a2.plot([phase_s.value], [np.cos(_phi / 2) ** 2], "o", color=YELLOW, mec=GREEN, ms=10)
     _a2.set_xticks([0, 90, 180, 270, 360])
     _a2.set_xlabel("phase difference (degrees)")
-    _a2.set_ylabel("brightness (1 = in step)")
+    _a2.set_ylabel("brightness (1 = in phase)")
     _fig.tight_layout()
     plt.close(_fig)
     _fig
@@ -367,13 +356,15 @@ def _(mo, n_s, np):
     _rand = float(np.mean(np.abs(np.exp(1j * _ph).sum(axis=1)) ** 2))
     mo.md(
         f"""
-        - all {_N} waves **in step**: brightness $N^2$ = **{_N ** 2}**
+        - all {_N} waves **in phase**: brightness $N^2$ = **{_N ** 2}**
         - all {_N} with **random phases**: brightness about $N$ = **{_rand:.1f}**
           (averaged over 4000 random draws)
 
-        Random phases add up brightness; in-step waves add up *fields*, which is why a
-        laser can be so much more intense than a lamp of the same total power spread over
-        the same spot.
+          
+        With random phases, the brightness of each wave adds. With all waves in phase, 
+        their *fields* add first and the sum is then squared, so the brightness at that 
+        point is $N^2$ instead of $N$.
+
         """
     )
     return
@@ -384,7 +375,7 @@ def _(mo):
     mo.md(r"""
     ## Back to Fermat: why the stationary path?
 
-    In the first lesson, light went from A to B by a path where the travel time is
+    In the [first lesson](../fermat/), light went from A to B by a path where the travel time is
     *stationary*. The field picture says why.
 
     Imagine every possible crossing point $x$ on the surface. Each one carries a
