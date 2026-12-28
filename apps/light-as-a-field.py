@@ -377,6 +377,8 @@ def _(mo):
 
     In the [first lesson](../fermat/), light went from A to B by a path where the travel time is
     *stationary*. The field picture says why.
+
+    
     Imagine every possible crossing point $x$ on the surface. Each one carries a 
     contribution to the field at B, and the contribution arrives with a phase set by 
     the path's travel time $T(x)$. The graph below plots each contribution's value at 
