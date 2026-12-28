@@ -90,16 +90,6 @@ def _(mo):
     return
 
 
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ## The wavy line, and what it really draws
-
-    Light is usually drawn as a wavy line. That drawing is easy to misread, so
-    let's read it carefully.
-
-    """)
-    return
 
 
 @app.cell
@@ -250,28 +240,24 @@ def _(GREEN, MUTED, YELLOW, np, plt, t_s, x_s):
 @app.cell
 def _(mo):
     mo.md(r"""
-    **What "travelling" means.** Slide the time slider. The pattern in the left
-    graph moves forward: the values are found a bit further along the path. But
-    the dot never moves sideways. The field at each point just rises and falls in
-    place. Nothing travels along with the pattern, only the pattern itself.
+    **What "travelling" means:** Move the time slider. The pattern in the left graph shifts forward: each value now appears a little further along the path. The dot never moves sideways, because at every point the field only rises and falls in place. No piece of the field is carried along. What travels is the pattern, and with it the energy.
 
-    **Then what is "wave"?** It is not a thing. It names how the field behaves:
-    the field's change at one point is tied to its neighbours, so a change at one
-    place shows up at the next place a moment later, and then the next. Because
-    of that tie, the pattern of change moves at the speed of light. So "light is
-    a wave" is shorthand for "the field obeys the wave equation". The field is
-    what is real.
+**Then what is "wave"?** It is not an object. It names how the field behaves: how the field changes at one point depends on its neighbours, so a change at one place shows up at the next place a moment later, and then the next. Light is the field, and the field behaves as a wave by obeying the wave equation,
 
-    **And the straight line?** For a laser beam, the field's energy flows in one
-    direction. That direction is what the line draws. The line is not the light and
-    not a thin thing: it is a label for *the direction the field's energy flows
-    here*. It is accurate as long as everything the light meets is much bigger than
-    its wavelength. That is exactly when the field picture reduces to straight lines.
+$$
+\frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
+$$
 
-    So the two drawings answer two different questions:
+James Clerk Maxwell showed in 1865 that his equations for the electric and magnetic fields lead to this equation, with a speed $c$ matching the measured speed of light. Heinrich Hertz confirmed it in experiments between 1886 and 1888.
 
-    - the wavy line: *what is the field doing along this path?*
-    - the straight line: *where is the energy going?*
+Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. The left side gives $v^2 f''$ and the right side gives $c^2 f''$. They agree only when $v = c$. So the rule allows a pattern to travel, and it fixes the speed: $c$ in vacuum, and $c/n$ in glass.
+
+**And the straight line?** For a laser beam, the field's energy flows in one direction, and the line marks that direction. It is not a single thin ray of light, but a label for where the energy goes. The picture applies to a source that emits a narrow, nearly parallel beam, and only when the beam and everything it meets are much larger than the wavelength. In that limit the field picture simplifies to straight lines.
+
+So the wavy line and the straight line answer two different questions:
+
+- **Wave optics:** what is the field doing along this path?
+- **Ray optics:** where is the energy going?
     """)
     return
 
