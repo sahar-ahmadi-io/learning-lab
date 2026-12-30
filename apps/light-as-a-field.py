@@ -379,19 +379,24 @@ def _(mo):
     *stationary*. The field picture says why.
 
     
-    Imagine every possible crossing point $x$ on the surface. Each one carries a 
-    contribution to the field at B, and the contribution arrives with a phase set by 
-    the path's travel time $T(x)$. The graph below plots each contribution's value at 
-    B (as at the moment a crest arrives by the stationary path, $\cos(2\pi c\,(T - T_s)/\lambda)$, where $T_s$ is that path's travel time,) for every crossing point, and below it the running sum. 
-    This is a simplified model: every path is given a wave of the same size.
+
+    Imagine every possible crossing point $x$ on the surface. Each one carries a
+    contribution to the field at B, and the contribution arrives with a phase set by
+    the path's travel time $T(x)$. The top graph shows each contribution's value at B
+    at the moment a crest arrives by the stationary path:
+    $\cos(2\pi c\,(T - T_s)/\lambda)$, where $T_s$ is that path's travel time, and $c$
+    and $\lambda$ are the speed and wavelength of light in vacuum. The bottom graph
+    shows the running sum. This is a simplified model: it uses a single wavelength,
+    counts only paths made of two straight segments, and gives every path a wave of
+    the same size.
 
 
 
-    Where $T(x)$ is flat (at the stationary path), neighbouring crossing points arrive 
-    almost in phase, so their contributions add. Elsewhere, the phase changes quickly 
-    from one crossing point to the next, and the contributions cancel. 
-    Make the wavelength smaller and the region that counts narrows towards a single path: 
-    the ray of geometric optics.
+    Where $T(x)$ is flat (at the stationary path), contributions from neighbouring
+    crossing points arrive almost in phase, so they add. Elsewhere, the phase changes
+    quickly from one crossing point to the next, and the contributions nearly cancel.
+    Make the wavelength smaller and the region that counts narrows towards a single
+    path: the ray of geometric optics.
 
     """)
     return
@@ -399,7 +404,7 @@ def _(mo):
 
 @app.cell
 def _(mo):
-    lam_s = mo.ui.slider(0.01, 0.2, step=0.01, value=0.05, label="wavelength (same units as the geometry)", show_value=True)
+    lam_s = mo.ui.slider(0.01, 0.2, step=0.01, value=0.05, label="wavelength (A and B are each 1 unit from the surface)", show_value=True)
     lam_s
     return (lam_s,)
 
@@ -437,13 +442,14 @@ def _(mo):
         1. The **optical path length** of the whole trip from A to $x$ to B is found:
            $cT(x) = 1 \times \mathrm{A}x + 1.5 \times x\mathrm{B}$. Here A is 1 unit
            above the surface at $x = 0$, and B is 1 unit below it at $x = 2$.
-        2. The **contribution** is the value of the wave at B at the moment a crest
-           arrives by the stationary path: $\cos(2\pi c\,(T - T_s)/\lambda)$, where
-           $\lambda$ is the wavelength in vacuum and $T_s$ is that path's travel time.
+        2. The **contribution** is the value at B of the wave that came by way of $x$,
+           at the moment a crest arrives by the stationary path:
+           $\cos(2\pi c\,(T - T_s)/\lambda)$, where $\lambda$ is the wavelength in
+           vacuum and $T_s$ is that path's travel time.
            
         The **running sum** adds the contributions from left to right, each multiplied
-        by the spacing between points, so the result does not depend on how many
-        points are used.
+        by the spacing between points, so adding more points would not noticeably
+        change the result.
 
         The argument follows [Feynman, Lectures on Physics, Vol. I, ch. 26](https://www.feynmanlectures.caltech.edu/I_26.html).
         """)
@@ -453,10 +459,15 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    The running sum makes its big step around the yellow line. 
-    Elsewhere it only wiggles about a level, as each rise is cancelled by the next fall. 
-    What reaches B comes mainly from crossing points near the stationary path. 
-    That is Fermat's principle, seen from the field's side.
+    The running sum makes its big step around the yellow line. Elsewhere it only
+    wiggles about a level, as each rise is nearly cancelled by the next fall. What
+    reaches B is set mainly by crossing points near the stationary path. That is
+    Fermat's principle, seen from the field's side.
+
+    In this simplified model the step also gets lower at shorter wavelengths, because
+    a narrower stretch of crossing points arrives in phase. At short wavelengths, the
+    oscillations far from the yellow line are too close together to draw separately,
+    so they look like a solid band.
 
     """)
     return
