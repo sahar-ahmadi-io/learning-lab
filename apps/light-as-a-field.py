@@ -500,11 +500,14 @@ def _(mo):
       so that point starts to oscillate too. It does the same to the next one, and the
       light spreads into the shadow.
 
-    Far from a slit of width $a$, the first dark direction is
+    Far from a slit of width $a$, the **first minimum** (the angle from straight ahead
+    at which the waves cancel) is at
 
+    
     $$
     \sin\theta = \frac{\lambda}{a} .
     $$
+
 
     To see why, let each point across the opening send its own contribution, as each
     crossing point did in the Fermat section. In this direction, the paths from the two
@@ -512,9 +515,10 @@ def _(mo):
     in the other half whose path differs by half a wavelength. The two arrive in
     opposite phase and cancel. A narrower opening gives a wider spread.
 
-    Below, the wave equation is stepped on a two-dimensional grid. A wave arrives from
-    the left at a wall with an opening. We watch three probe points behind the wall and
-    plot the swing of the field along a line behind it. Try different widths.
+    
+    Below is a two-dimensional scalar simulation: the field is treated as a single
+    number at each point, and the wave equation is stepped forward on a grid.
+
     """)
     return
 
