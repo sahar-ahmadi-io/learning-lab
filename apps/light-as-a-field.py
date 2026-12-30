@@ -649,10 +649,15 @@ def _(GREEN, MUTED, YELLOW, a_s, np, plt, run_slit):
 @app.cell
 def _(mo):
     mo.md(r"""
-    The dashed lines are the first dark directions predicted by $\sin\theta = \lambda/a$,
-    and the simulation, which only knows the neighbour rule, puts its first dips close to
-    them. Narrow the opening and the whole pattern widens. At P3 (the first dark spot) the
-    field is nearly still.
+    The dashed lines mark the first minima predicted by $\sin\theta = \lambda/a$.
+    The simulation, which only knows the neighbour rule, puts its first dips close to
+    them. Narrow the opening and the whole pattern widens. P3 sits where the formula
+    predicts the first minimum, and the field there swings much less than at P1.
+    The dips do not reach zero, partly because the line is not very far from the slit.
+
+
+
+    
 
     ## Rays or fields? It depends on size
 
