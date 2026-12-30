@@ -382,7 +382,7 @@ def _(mo):
     Imagine every possible crossing point $x$ on the surface. Each one carries a 
     contribution to the field at B, and the contribution arrives with a phase set by 
     the path's travel time $T(x)$. The graph below plots each contribution's value at 
-    B (as $\cos(2\pi cT/\lambda)$) for every crossing point, and below it the running sum. 
+    B (as at the moment a crest arrives by the stationary path, $\cos(2\pi c\,(T - T_s)/\lambda)$, where $T_s$ is that path's travel time,) for every crossing point, and below it the running sum. 
     This is a simplified model: every path is given a wave of the same size.
 
 
@@ -410,7 +410,7 @@ def _(GREEN, MUTED, YELLOW, lam_s, np, plt):
     _x = np.linspace(-2, 4, 6001)
     _L = _n1 * np.sqrt(_x**2 + _h1**2) + _n2 * np.sqrt((_D - _x) ** 2 + _h2**2)
     _xs = _x[np.argmin(_L)]
-    _contrib = np.cos(2 * np.pi * _L / lam_s.value)
+    _contrib = np.cos(2 * np.pi * (_L - _L.min()) / lam_s.value)
     _run = np.cumsum(_contrib) * (_x[1] - _x[0])
     _fig, (_a1, _a2) = plt.subplots(2, 1, figsize=(9, 4.4), sharex=True)
     _a1.plot(_x, _contrib, color=GREEN, lw=0.8)
@@ -420,6 +420,7 @@ def _(GREEN, MUTED, YELLOW, lam_s, np, plt):
     _a2.axvline(_xs, color=YELLOW, lw=2, alpha=0.8)
     _a2.set_ylabel("running sum")
     _a2.set_xlabel("crossing point x   (yellow line: the stationary path)")
+    _a2.set_ylim(-0.15, 0.45)
     _fig.tight_layout()
     plt.close(_fig)
     _fig
@@ -436,10 +437,9 @@ def _(mo):
         1. The **optical path length** of the whole trip from A to $x$ to B is found:
            $cT(x) = 1 \times \mathrm{A}x + 1.5 \times x\mathrm{B}$. Here A is 1 unit
            above the surface at $x = 0$, and B is 1 unit below it at $x = 2$.
-        2. The **contribution** is the value of the wave arriving at B at the moment
-           the wave at A is at a crest: $\cos(2\pi\, cT(x)/\lambda)$, where $\lambda$
-           is the wavelength in vacuum. $cT/\lambda$ counts the wavelengths along the
-           path, and only the leftover fraction of a wavelength changes the value.
+        2. The **contribution** is the value of the wave at B at the moment a crest
+           arrives by the stationary path: $\cos(2\pi c\,(T - T_s)/\lambda)$, where
+           $\lambda$ is the wavelength in vacuum and $T_s$ is that path's travel time.
            
         The **running sum** adds the contributions from left to right, each multiplied
         by the spacing between points, so the result does not depend on how many
