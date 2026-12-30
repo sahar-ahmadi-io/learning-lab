@@ -559,8 +559,8 @@ def _(np):
             lap[1:-1, 1:-1] = (u[2:, 1:-1] + u[:-2, 1:-1] + u[1:-1, 2:] + u[1:-1, :-2]
                                - 4 * u[1:-1, 1:-1])
             un = 2 * u - up + c2 * lap
-            un[xs, :] += 0.5 * np.sin(w * n)
-            un *= keep
+            ramp = 0.5 * (1 - np.cos(np.pi * min(n, 160) / 160))  # smooth switch-on, 10 periods
+            un[xs, :] += 0.5 * np.sin(w * n) * ramp            un *= keep
             un[wall] = 0
             up = u * keep
             u = un
@@ -628,16 +628,16 @@ def _(GREEN, MUTED, YELLOW, a_s, np, plt, run_slit):
     _a1.set_ylabel("field value")
     _a1.set_title("field over time at three points", color=MUTED, fontsize=10)
     _a1.legend(frameon=False, fontsize=8, loc="upper center", ncol=3)
-    _a1.set_ylim(-1.3, 1.7)
-
+    _a1.set_ylim(-1.6, 2.1)
+    
     # swing profile
     _y = np.arange(_ny) - _y0
     _sw = _r["swing"]
     _m = np.abs(_y) <= 110
-    _a2.plot(_y[_m], _sw[_m] / _sw.max(), color=GREEN, lw=2)
+    _a2.plot(_y[_m] / _lam, _sw[_m] / _sw.max(), color=GREEN, lw=2)
     for _s in (-1, 1):
-        _a2.axvline(_s * _pred, color=YELLOW, lw=1.8, ls="--")
-    _a2.set_xlabel("sideways position behind the opening (cells)")
+        _a2.axvline(_s * _pred / _lam, color=YELLOW, lw=1.8, ls="--")
+    _a2.set_xlabel("sideways position (wavelengths)")
     _a2.set_ylabel("swing, relative to the largest")
     _a2.set_title(r"swing of the field; dashed: $\sin\theta=\lambda/a$", color=MUTED, fontsize=10)
     _fig.tight_layout()
