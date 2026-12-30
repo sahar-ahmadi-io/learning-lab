@@ -476,12 +476,13 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Why an opening changes the direction
+    ## Diffraction: why light reaches into the shadow
 
-    Back in the dark room: why does a thin slit make the stripe wider? Here is the
-    mechanism.
+    Back in the dark room: why does a thin slit make the stripe wider? Straight rays
+    could light only the region in line with the source through the slit. Outside it
+    is the **geometric shadow**, and light reaching into it is called **diffraction**.
 
-    The field obeys the **wave equation**,
+    In empty space, the field obeys the **wave equation**,
 
     $$
     \frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
@@ -489,31 +490,31 @@ def _(mo):
 
     The symbol $\nabla^2$ (the **Laplacian**) measures how much the field at a point
     differs from the average of its neighbours, in all three directions. So the rule
-    says: **each point is driven by its difference from its neighbours.** (For a single
-    frequency this becomes the **Helmholtz equation**; stepping the rule forward on a
-    grid is the **finite-difference time-domain**, or **FDTD**, method.)
+    says: **each point is driven by its difference from its neighbours.**
 
-    - **Inside a wide beam,** a point's sideways neighbours have the same value as it
-      does. There is no difference, so nothing pushes the field sideways. The beam goes
-      straight.
-    - **At an opening,** a point just outside has an oscillating neighbour inside and
-      nothing on the other side. Now there *is* a difference, so the field is pushed
-      sideways, and the light spreads.
+    - **In the middle of a beam many wavelengths across, in phase from side to side,** a
+      point's sideways neighbours have nearly the same value as it does. With almost no
+      sideways difference, the wave carries on forward.
+    - **Just behind the edge of an opening,** a point in the shadow has an oscillating
+      neighbour on one side and a still one on the other. Now there *is* a difference,
+      so that point starts to oscillate too. It does the same to the next one, and the
+      light spreads into the shadow.
 
-    A sharper variation across the beam gives a larger sideways push. A variation that
-    repeats every distance $d$ spreads by $\sin\theta = \lambda/d$. For a slit of width
-    $a$, the first dark direction is
+    Far from a slit of width $a$, the first dark direction is
 
     $$
     \sin\theta = \frac{\lambda}{a} .
     $$
 
-    A narrower opening gives a wider spread. This is also why light cannot stay narrower
-    than about a wavelength.
+    To see why, let each point across the opening send its own contribution, as each
+    crossing point did in the Fermat section. In this direction, the paths from the two
+    edges differ by one wavelength. So each point in one half of the slit has a partner
+    in the other half whose path differs by half a wavelength. The two arrive in
+    opposite phase and cancel. A narrower opening gives a wider spread.
 
-    Below, the wave equation is stepped on a grid. A wave arrives from the left at a wall
-    with an opening. We watch three probe points behind the wall and plot the swing of the
-    field along a line behind it. Try different widths.
+    Below, the wave equation is stepped on a two-dimensional grid. A wave arrives from
+    the left at a wall with an opening. We watch three probe points behind the wall and
+    plot the swing of the field along a line behind it. Try different widths.
     """)
     return
 
