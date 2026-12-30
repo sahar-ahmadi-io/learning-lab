@@ -560,7 +560,8 @@ def _(np):
                                - 4 * u[1:-1, 1:-1])
             un = 2 * u - up + c2 * lap
             ramp = 0.5 * (1 - np.cos(np.pi * min(n, 160) / 160))  # smooth switch-on, 10 periods
-            un[xs, :] += 0.5 * np.sin(w * n) * ramp            un *= keep
+            un[xs, :] += 0.5 * np.sin(w * n) * ramp
+            un *= keep
             un[wall] = 0
             up = u * keep
             u = un
