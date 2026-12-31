@@ -42,10 +42,10 @@ def _(mo):
 
     Around 1803, Thomas Young held a thin card in a beam of sunlight and found
     that light does things a simple ray cannot explain: the shadow was not
-    plain, but crossed by bands of light and dark. In his lectures of 1807 he
-    sketched the two-opening version of the setup, where light from a single
-    source passes through two narrow openings side by side and reaches a
-    screen beyond them.
+    plain, but crossed by bands of light and dark. In his book of lectures, 
+    published in 1807, he sketched the two-opening version of the setup, 
+    where light from a single source passes through two narrow openings 
+    side by side and reaches a screen beyond them.
 
     <figure style="margin: 1.5rem auto; max-width: 560px;">
       <img src="public/young-fig442.jpg" alt="Thomas Young's drawing of bright and dark bands behind two small openings" style="width: 100%; height: auto; display: block;">
@@ -351,7 +351,7 @@ def _(GREEN, MUTED, YELLOW, np, phase_s, plt):
     _a2.plot([phase_s.value], [np.cos(_phi / 2) ** 2], "o", color=YELLOW, mec=GREEN, ms=10)
     _a2.set_xticks([0, 90, 180, 270, 360])
     _a2.set_xlabel("phase difference (degrees)")
-    _a2.set_ylabel("brightness (1 = in phase)")
+    _a2.set_ylabel("relative brightness (1 = in phase)")
     _fig.tight_layout()
     plt.close(_fig)
     _fig
@@ -447,7 +447,7 @@ def _(GREEN, MUTED, YELLOW, lam_s, np, plt):
     _a2.plot(_x, _run, color=GREEN, lw=2)
     _a2.axvline(_xs, color=YELLOW, lw=2, alpha=0.8)
     _a2.set_ylabel("running sum")
-    _a2.set_xlabel("crossing point x   (yellow line: the stationary path)")
+    _a2.set_xlabel("crossing point x   (A above x = 0, B below x = 2; yellow line: the stationary path)")
     _a2.set_ylim(-0.15, 0.45)
     _fig.tight_layout()
     plt.close(_fig)
@@ -653,9 +653,11 @@ def _(GREEN, MUTED, YELLOW, a_s, np, plt, run_slit):
     _a0.annotate("", xy=(_wx - 6, _y0), xytext=(8, _y0), arrowprops=dict(arrowstyle="->", color=YELLOW, lw=2))
     _a0.text(10, _y0 + 8, "wave in", color=MUTED, fontsize=8)
     _a0.axvline(_px, color=GREEN, lw=1, ls=":")
+    _a0.text(_wx + 6, _ny - 12, "wall", color=MUTED, fontsize=8)
+    _a0.text(_px - 40, _ny - 12, "measuring line", color=MUTED, fontsize=8)
     for _i, _yy in enumerate(_r["y_tr"]):
         _a0.plot([_px], [_yy], "o", color=[GREEN, YELLOW, MUTED][_i], mec=GREEN, ms=8)
-        _a0.text(_px + 5, _yy - 4, f"P{_i + 1}", color=MUTED, fontsize=8)
+        _a0.text(_px + 9, _yy - 4, f"P{_i + 1}", color=MUTED, fontsize=8)
     _a0.set_xlim(0, 210)
     _a0.set_ylim(0, _ny)
     _a0.set_aspect("equal")
@@ -680,7 +682,7 @@ def _(GREEN, MUTED, YELLOW, a_s, np, plt, run_slit):
     _a2.plot(_y[_m] / _lam, _sw[_m] / _sw.max(), color=GREEN, lw=2)
     for _s in (-1, 1):
         _a2.axvline(_s * _pred / _lam, color=YELLOW, lw=1.8, ls="--")
-    _a2.set_xlabel("sideways position (wavelengths)")
+    _a2.set_xlabel("sideways position from the centre line (wavelengths)")    
     _a2.set_ylabel("amplitude, relative to the largest")
     _a2.set_title(r"amplitude of the field; dashed: $\sin\theta=\lambda/a$", color=MUTED, fontsize=10)
     _fig.tight_layout()
