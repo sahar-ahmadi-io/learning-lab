@@ -61,12 +61,12 @@ def _(mo):
 
     ## Is light a wave?
 
-    Young thought so. Waves can add together: where two crests arrive together
-    they make a bigger one, and where a crest meets a trough they cancel. Light
-    from the two openings arrives at the screen as two such waves. Where they
-    meet crest to crest, the screen is bright; where they meet crest to trough,
-    it goes dark. Independent straight rays can't cancel each other out, but
-    waves can.
+    Young thought so. Waves can add together: where two crests arrive together they
+    make a bigger one, and where a crest meets a trough they subtract, and cancel
+    completely if the two waves are the same size. Light from the two openings arrives
+    at the screen as two such waves of nearly the same size. Where they meet crest to
+    crest, the screen is bright; where they meet crest to trough, it goes dark.
+    Independent straight rays can't cancel each other out, but waves can.
 
     Still, a wave is always a wave *of* something. Something has to rise and
     fall as it passes through. So the real question becomes: what is rising and
@@ -82,7 +82,7 @@ def _(mo):
 
     So what rises and falls is the field itself: at every point in space, its
     arrow grows, shrinks and flips direction. Light is not a line, straight or
-    wavy. It is the field, rising and falling at every point.
+    wavy. It is this rise and fall of the field, travelling through space.
 
     A point here is a mathematical point: it has no size. Choosing a point does
     not use up any space, just as the temperature at a point in the room does not.
@@ -167,7 +167,7 @@ window.addEventListener('resize',fit);fit();requestAnimationFrame(loop);
         [
             mo.iframe(_html, height="500px"),
             mo.Html(
-                '<p style="font-size: 0.85em; color: #6b6259; margin: 0.5rem 0 0;">The electric field (green) and the magnetic field (brown) at points along one line, the direction the light travels. Drag to rotate. This is a simplified drawing of an ideal beam.</p>'
+                '<p style="font-size: 0.85em; color: #6b6259; margin: 0.5rem 0 0;">The electric field (green) and the magnetic field (brown) at points along one line, the direction the light travels. Both point sideways to that direction, at right angles to each other, and they rise and fall together. The arrows are drawn with equal lengths for clarity, since the two fields are measured in different units. This is a simplified drawing of a plane wave: the field has the same value at every point across any plane at right angles to the line, so one line is enough. Tick "join the arrow tips" to see the wavy line described below. Drag to rotate.</p>'
             ),
         ]
     )
@@ -240,20 +240,42 @@ def _(GREEN, MUTED, YELLOW, np, plt, t_s, x_s):
 @app.cell
 def _(mo):
     mo.md(r"""
-    **What "travelling" means:** Move the time slider. The pattern in the left graph shifts forward: each value now appears a little further along the path. The dot itself stays in place. At every point the field only rises and falls where it is, and no piece of the field is carried along. What travels is the pattern.
+    **What "travelling" means:** Move the time slider. The pattern in the left graph shifts forward: 
+    each value now appears a little further along the path. The dot itself stays in place. 
+    At every point the field only rises and falls where it is, and no piece of the field is carried 
+    along. What travels is the pattern.
 
-    **Then what is "wave"?** It is not an object. It names how the field behaves: the change at one point depends on the field at its neighbours, so a change at one place reaches the next place a moment later, and then the next. Light is the field, and it behaves as a wave by obeying the wave equation,
+    **Then what is "wave"?** It is not an object. It names how the field behaves: the change at one 
+    point depends on the field at its neighbours, so a change at one place reaches the next place a 
+    moment later, and then the next.
+    Light behaves as a wave because its field obeys the wave equation. In empty space,
+    each of the three components $E$ of the electric field satisfies
 
     $$
     \frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
     $$
 
-    James Clerk Maxwell's 1865 theory of electromagnetism leads to this equation, and the speed it gives matches the measured speed of light. Heinrich Hertz confirmed the existence of these waves in experiments between 1886 and 1888.
+    James Clerk Maxwell's 1865 theory of electromagnetism leads to this equation, 
+    and the speed it gives matches the measured speed of light. Heinrich Hertz confirmed 
+    the existence of these waves in experiments between 1886 and 1888.
 
-    Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. The left side gives $v^2 f''$ and the right side gives $c^2 f''$. They agree only when $v = c$. So the equation allows a pattern to travel, and it fixes the speed: $c$ in vacuum, and $c/n$ in a material with refractive index $n$.
+    Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. 
+    The left side gives $v^2 f''$ and the right side gives $c^2 f''$. 
+    They agree only when $v = c$. So the equation allows a pattern to travel, 
+    and in empty space it fixes the speed at $c$. In a transparent material, the equation 
+    has $c/n$ in place of $c$, where $n$ is the refractive index at that wavelength, 
+    so the speed there is $c/n$.
+    
+    
+    
+    **And the straight line?** Take a nearly parallel beam that is narrow by everyday
+    standards but many wavelengths across. A laser pointer beam, about a millimetre
+    wide, is more than a thousand wavelengths across. Its energy travels very nearly
+    in one direction. As long as everything it meets is also much larger than the
+    wavelength, the field picture simplifies to a straight line.
 
-    **And the straight line?** For a narrow, nearly parallel beam, such as a laser beam, the field's energy flows in one direction, and its path can be drawn as a straight line. In that limit, the field picture simplifies to straight lines.
 
+    
     So the wavy line and the straight line answer two different questions:
 
     - **Wave optics:** what is the field doing along this path?
@@ -267,15 +289,26 @@ def _(mo):
     mo.md(r"""
     ## Light comes in wave trains
 
-    Take one point in space and watch the field there. An atom emits light only while it is excited, and after a short time $\tau$ it has released its energy. At that point, the field is therefore a burst of oscillation lasting $\tau$.
+    Take one point in space and watch the field there. 
+    In an ordinary source, such as a flame or a lamp, an excited atom emits light for a short time. 
+    The time scale is $\tau$, how long the atom stays excited, and the emission fades out over about that time. 
+    So the atom produces a burst of oscillation lasting about $\tau$. A source contains many atoms, 
+    each emitting on its own, so the field at the point is the sum of many such bursts.
 
-    The burst moves away from the source at speed $c$, so it covers a length
-    $$L = c\,\tau .$$
-    This piece of wave is called a wave train. Within one train the phase advances steadily along the path. The next train starts with a new phase, unrelated to the one before. $L$ is called the coherence length.
+    A burst moves away from the source at speed $c$, so it covers a length
+    $$L \approx c\,\tau .$$
+    This piece of wave is called a wave train. Within one train the phase advances steadily along the path. 
+    A different atom, or the same atom emitting again later, produces a train whose phase is unrelated to the first. 
+    $L$ is called the coherence length.
 
-    This limits interference. If light is split into two paths and brought together again, clear fringes appear only when the two path lengths differ by less than about $L$. With a larger difference, one train meets a different train, and the fringes fade.
+    This limits interference. If light is split into two paths and brought together again, clear fringes appear only 
+    when the two path lengths differ by less than about $L$. With a larger difference, one train meets a different 
+    train, and the fringes fade.
 
-    Sunlight is at the short end. Because it mixes a broad range of wavelengths, its phase stays predictable for only about a femtosecond, a coherence length of less than a micrometre ([Ricketti et al., 2022](https://doi.org/10.1038/s41598-022-08693-0)).
+    Sunlight has a very short coherence length. Here it is set by the broad range of wavelengths the light contains, 
+    not by how long one atom emits. As a result, its phase stays predictable for only about a femtosecond, 
+    a coherence length of less than a micrometre ([Ricketti et al., 2022](https://doi.org/10.1038/s41598-022-08693-0)).
+    
     """)
     return
 
@@ -294,7 +327,7 @@ def _(mo):
     the swing**, averaged in time (strictly, to the average of the field squared,
     which grows as swing²).
 
-    Slide the phase difference between two waves arriving at one point.
+    Slide the phase difference between two waves of equal size arriving at one point.
     """)
     return
 
@@ -478,9 +511,13 @@ def _(mo):
     mo.md(r"""
     ## Diffraction: why light reaches into the shadow
 
-    Back in the dark room: why does a thin slit make the stripe wider? Straight rays
-    could light only the region in line with the source through the slit. Outside it
-    is the **geometric shadow**, and light reaching into it is called **diffraction**.
+    Why does a very thin slit give a wider stripe (though not a stronger one) of light 
+    when you make it even thinner? With the straight rays of geometric optics, a thinner 
+    slit would give a thinner stripe. In reality, light spreads out after the slit, 
+    into places that straight rays from the source cannot reach. 
+    These places are called the **geometric shadow**, and the spreading is called 
+    **diffraction**. To explain it, we switch from
+    rays to the wave picture of the field.
 
     In empty space, the field obeys the **wave equation**,
 
@@ -490,24 +527,29 @@ def _(mo):
 
     The symbol $\nabla^2$ (the **Laplacian**) measures how much the field at a point
     differs from the average of its neighbours, in all three directions. So the rule
-    says: **each point is driven by its difference from its neighbours.**
+    says: **where the field at a point is below the average around it, its rate of change
+    increases, and where it is above, its rate of change decreases.** The larger the
+    difference, the faster this happens.
+
+    Put simply, a difference between neighbouring places does not stay where it is.
+    The field changes so as to reduce it, but it is still changing when it reaches the
+    average, so it continues past it. This creates new differences at the neighbouring
+    points, and so the disturbance travels on as a wave, including sideways.
 
     - **In the middle of a beam many wavelengths across, in phase from side to side,** a
       point's sideways neighbours have nearly the same value as it does. With almost no
-      sideways difference, the wave carries on forward.
-    - **Just behind the edge of an opening,** a point in the shadow has an oscillating
-      neighbour on one side and a still one on the other. Now there *is* a difference,
-      so that point starts to oscillate too. It does the same to the next one, and the
-      light spreads into the shadow.
+      sideways difference, the wave continues straight ahead.
+    - **Just behind the opening,** the field has a large amplitude in line with the
+      opening and almost none in the shadow. By the wave equation, such a sharp sideways
+      difference changes the field as the wave moves forward: the field reaches farther
+      into the shadow, and the transition from light to shadow becomes more gradual.
 
     Far from a slit of width $a$, the **first minimum** (the angle from straight ahead
     at which the waves cancel) is at
 
-    
     $$
     \sin\theta = \frac{\lambda}{a} .
     $$
-
 
     To see why, let each point across the opening send its own contribution, as each
     crossing point did in the Fermat section. In this direction, the paths from the two
@@ -515,10 +557,13 @@ def _(mo):
     in the other half whose path differs by half a wavelength. The two arrive in
     opposite phase and cancel. A narrower opening gives a wider spread.
 
-    
     Below is a two-dimensional scalar simulation: the field is treated as a single
-    number at each point, and the wave equation is stepped forward on a grid.
-
+    number at each point, and the wave equation is solved step by step on a grid. A wave
+    arrives from the left at a wall with an opening. The wall is ideal: the field is held
+    at zero inside it, so it blocks the wave completely. The edges of the grid absorb the
+    wave, so nothing reflects back from them. We record the field at three points
+    (P1, P2, P3) on a line about 14 wavelengths behind the wall, and plot its amplitude
+    along that line. Try different widths.
     """)
     return
 
@@ -638,13 +683,13 @@ def _(GREEN, MUTED, YELLOW, a_s, np, plt, run_slit):
     # swing profile
     _y = np.arange(_ny) - _y0
     _sw = _r["swing"]
-    _m = np.abs(_y) <= 110
+    _m = np.abs(_y) <= 96
     _a2.plot(_y[_m] / _lam, _sw[_m] / _sw.max(), color=GREEN, lw=2)
     for _s in (-1, 1):
         _a2.axvline(_s * _pred / _lam, color=YELLOW, lw=1.8, ls="--")
     _a2.set_xlabel("sideways position (wavelengths)")
-    _a2.set_ylabel("swing, relative to the largest")
-    _a2.set_title(r"swing of the field; dashed: $\sin\theta=\lambda/a$", color=MUTED, fontsize=10)
+    _a2.set_ylabel("amplitude, relative to the largest")
+    _a2.set_title(r"amplitude of the field; dashed: $\sin\theta=\lambda/a$", color=MUTED, fontsize=10)
     _fig.tight_layout()
     plt.close(_fig)
     _fig
@@ -655,10 +700,12 @@ def _(GREEN, MUTED, YELLOW, a_s, np, plt, run_slit):
 def _(mo):
     mo.md(r"""
     The dashed lines mark the first minima predicted by $\sin\theta = \lambda/a$.
-    The simulation, which only knows the neighbour rule, puts its first dips close to
-    them. Narrow the opening and the whole pattern widens. P3 sits where the formula
-    predicts the first minimum, and the field there swings much less than at P1.
-    The dips do not reach zero, partly because the line is not very far from the slit.
+    The simulation, which uses only the wave equation, produces its first minima close
+    to them. A narrower opening widens the whole pattern. P3 is where the formula
+    predicts the first minimum, and the amplitude there is much smaller than at P1.
+    The minima are not zero and are slightly offset from the dashed lines: the formula
+    is for a very distant screen and an ideal slit, while the simulation measures at a
+    modest distance on a finite grid.
 
 
 
@@ -670,9 +717,11 @@ def _(mo):
     the size of what the light meets against its wavelength $\lambda$. For objects much
     bigger than $\lambda$ (a window, a lens a few centimetres across), the spread
     $\lambda/a$ is tiny, and straight lines are an excellent description. For objects
-    near $\lambda$ in size, the spread is large and only the field picture works. The
-    smallest spot light can be focused to is about $\lambda/(2\sin\theta)$, roughly 200 nm
-    for visible light, the Abbe limit.
+    near $\lambda$ in size, the spread is large and only the field picture works.
+    Diffraction also limits focusing. In air, a lens cannot focus light to a spot much
+    narrower than about $\lambda/(2\sin\theta)$, where $\theta$ is half the angle of the
+    cone of light arriving at the focus. Even for a very wide cone this is about half a
+    wavelength, close to 300 nm for green light. This is known as the Abbe limit.
     """)
     return
 
@@ -692,10 +741,14 @@ def _(mo):
     at the focus, and the spot blurs. As a rule of thumb, an image stays sharp while the
     path lengths differ by less than about a quarter of a wavelength.
 
-    **A spherical mirror** shows it. Its paraxial focus is only exact for rays close to the
-    axis. Rays farther out take a slightly different time to reach the same point. The graph
-    shows that difference, in wavelengths, against how far from the axis the ray hits
-    (mirror radius 200 mm, green light). The shaded band is the quarter-wavelength rule.
+    **A spherical mirror** shows it. Take light from a distant source on the axis, and a
+    mirror with a radius of curvature of 200 mm. Rays close to the axis meet at the
+    **paraxial focus**, 100 mm from the mirror. A ray that hits farther from the axis
+    reaches that point after a slightly different time. The graph shows the difference in
+    path length from the ray along the axis, in wavelengths (green light), against how far
+    from the axis the ray hits the mirror. Negative values mean a shorter path. The slider
+    sets the **aperture radius**, how far from the axis the mirror is used, and the dashed
+    line marks that edge. The shaded band is the quarter-wavelength rule.
     """)
     return
 
@@ -736,10 +789,10 @@ def _(GREEN, MUTED, YELLOW, ap_s, mo, np, plt):
         _fig,
         mo.md(
             f"""
-            With an aperture radius of **{_H:g} mm**, the outermost ray is
-            **{abs(_dd[-1]) / _lam_mm:.2f} wavelengths** off. The fields from the whole aperture,
-            added at the paraxial focus, give **{_strehl * 100:.0f}%** of the brightness a perfect
-            mirror would give.
+            With an aperture radius of **{_H:g} mm**, the path of the outermost ray differs
+            from the axis ray's by **{abs(_dd[-1]) / _lam_mm:.2f} wavelengths**. The fields
+            from the whole aperture, added at the paraxial focus, give **{_strehl * 100:.0f}%**
+            of the brightness an aberration-free mirror would give there.
             """
         ),
     ])
@@ -794,8 +847,8 @@ def _(mo):
 
     ## Recap
 
-    - **The field is what light is.** A quantity with a value at every point in space,
-      which can change in time.
+    - **Light is a travelling oscillation of electric and magnetic fields.** A field has
+      a value at every point in space, and that value can change in time.
     - **The wavy line** says what the field is doing along a path, as a snapshot in space
       or a recording in time.
     - **The straight line** says where its energy goes. It works when what the light meets
