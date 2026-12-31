@@ -704,155 +704,23 @@ def _(mo):
 
     
 
-    ## Rays or fields? It depends on size
+    ## Rays or fields? 
+    It depends on size.
 
-    The same field gives straight lines or spreading patterns depending on one comparison:
-    the size of what the light meets against its wavelength $\lambda$. For objects much
-    bigger than $\lambda$ (a window, a lens a few centimetres across), the spread
-    $\lambda/a$ is tiny, and straight lines are an excellent description. For objects
-    near $\lambda$ in size, the spread is large and only the field picture works.
-    Diffraction also limits focusing. In air, a lens cannot focus light to a spot much
-    narrower than about $\lambda/(2\sin\theta)$, where $\theta$ is half the angle of the
-    cone of light arriving at the focus. Even for a very wide cone this is about half a
-    wavelength, close to 300 nm for green light. This is known as the Abbe limit.
+    So the same light can be interpreted in two ways. 
+    As a field, it is the more complete picture, 
+    and it explains the bands in Young's drawing and the spreading behind a slit. 
+    As energy travelling along straight lines, it is a simplification, the one behind mirrors, 
+    lenses and Snell's law. Which one fits depends on one comparison: the size $a$ of what the light meets against its wavelength $\lambda$.
+    
+    For objects much bigger than $\lambda$ (a lens a few centimetres across), 
+    the angle of spread, roughly $\lambda/a$ in radians, is tiny, and straight lines are 
+    an excellent description. For objects close to $\lambda$ in size (a pixel of a phone camera sensor, 
+    about a micrometre across), the spread is large, the straight-line picture fails, and only the field picture works.
+
     """)
     return
 
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ## Aberration
-
-    A lens or a mirror that focuses light has a job: make every path from a point to
-    its image have the same travel time. That is Fermat's principle again, and it is also
-    the field's condition: **a focus is a point where the fields from all paths arrive in
-    step.**
-
-    **Aberration is when they don't.** If paths through different parts of the lens differ
-    in travel time by a sizeable fraction of a period, their contributions no longer add up
-    at the focus, and the spot blurs. As a rule of thumb, an image stays sharp while the
-    path lengths differ by less than about a quarter of a wavelength.
-
-    **A spherical mirror** shows it. Take light from a distant source on the axis, and a
-    mirror with a radius of curvature of 200 mm. Rays close to the axis meet at the
-    **paraxial focus**, 100 mm from the mirror. A ray that hits farther from the axis
-    reaches that point after a slightly different time. The graph shows the difference in
-    path length from the ray along the axis, in wavelengths (green light), against how far
-    from the axis the ray hits the mirror. Negative values mean a shorter path. The slider
-    sets the **aperture radius**, how far from the axis the mirror is used, and the dashed
-    line marks that edge. The shaded band is the quarter-wavelength rule.
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    ap_s = mo.ui.slider(1, 15, step=0.5, value=8, label="aperture radius (mm)", show_value=True)
-    ap_s
-    return (ap_s,)
-
-
-@app.cell
-def _(GREEN, MUTED, YELLOW, ap_s, mo, np, plt):
-    _R = 200.0       # mm
-    _lam_mm = 550e-6  # mm
-    _h = np.linspace(0, 15, 600)
-    _z = _R - np.sqrt(_R**2 - _h**2)
-    _dl = -_z + np.sqrt((_R / 2 - _z) ** 2 + _h**2) - _R / 2     # path difference vs the axis ray, mm
-    _dl_w = _dl / _lam_mm
-
-    _H = ap_s.value
-    _hh = np.linspace(0, _H, 2000)
-    _zz = _R - np.sqrt(_R**2 - _hh**2)
-    _dd = -_zz + np.sqrt((_R / 2 - _zz) ** 2 + _hh**2) - _R / 2
-    _amp = np.abs(np.trapezoid(np.exp(2j * np.pi * _dd / _lam_mm) * _hh, _hh)) / (_H**2 / 2)
-    _strehl = _amp**2
-
-    _fig, _ax = plt.subplots(figsize=(8.5, 3.2))
-    _ax.axhspan(-0.25, 0.25, color=YELLOW, alpha=0.25, label="within λ/4")
-    _ax.plot(_h, _dl_w, color=GREEN, lw=2)
-    _ax.axvline(_H, color=MUTED, lw=1, ls="--")
-    _ax.set_xlabel("distance of the ray from the axis (mm)")
-    _ax.set_ylabel("path difference (wavelengths)")
-    _ax.legend(frameon=False, loc="upper left", fontsize=8)
-    _fig.tight_layout()
-    plt.close(_fig)
-    mo.vstack([
-        _fig,
-        mo.md(
-            f"""
-            With an aperture radius of **{_H:g} mm**, the path of the outermost ray differs
-            from the axis ray's by **{abs(_dd[-1]) / _lam_mm:.2f} wavelengths**. The fields
-            from the whole aperture, added at the paraxial focus, give **{_strehl * 100:.0f}%**
-            of the brightness an aberration-free mirror would give there.
-            """
-        ),
-    ])
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    **Chromatic aberration** comes from the glass itself. Glass slows different colours by
-    different amounts, so the lens bends each colour slightly differently, and each colour
-    reaches its in-step condition at its own focus. The field of each colour adds up
-    perfectly, but at a different place.
-    """)
-    return
-
-
-@app.cell
-def _(BROWN, GREEN, MUTED, plt, np):
-    # Cauchy approximation for a common crown glass (BK7-like): n = A + B / lambda^2 (lambda in micrometres)
-    _A, _B = 1.5046, 0.0042
-    _f0 = 100.0
-    _n_d = _A + _B / 0.5876**2
-    _cols = [("blue (450 nm)", 0.450, "#6a4c93"), ("green (550 nm)", 0.550, GREEN), ("red (650 nm)", 0.650, BROWN)]
-    _fig, _ax = plt.subplots(figsize=(8.5, 1.9))
-    _fs = []
-    for _nm, _w, _c in _cols:
-        _n = _A + _B / _w**2
-        _f = _f0 * (_n_d - 1) / (_n - 1)
-        _fs.append(_f)
-        _ax.plot([_f], [0], "o", color=_c, ms=12)
-        _ax.text(_f, 0.5, _nm, color=_c, ha="center", fontsize=8)
-    _ax.hlines(0, min(_fs) - 0.4, max(_fs) + 0.4, color=MUTED, lw=1)
-    _ax.set_ylim(-0.6, 1.2)
-    _ax.set_yticks([])
-    _ax.spines["left"].set_visible(False)
-    _ax.set_xlabel("focus position along the axis (mm), thin lens of 100 mm focal length")
-    _fig.tight_layout()
-    plt.close(_fig)
-    _fig
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    Diffraction (the opening effect) and chromatic aberration are different things: a perfect
-    lens still has a smallest spot because of diffraction, and a lens made of glass that
-    treated every colour alike would still show spherical aberration if its surface were
-    wrong. Each gets its own page later. For now, the one idea: **a focus is the place where
-    the fields arrive in step, and aberration is when they don't.**
-
-    ## Recap
-
-    - **Light is a travelling oscillation of electric and magnetic fields.** A field has
-      a value at every point in space, and that value can change in time.
-    - **The wavy line** says what the field is doing along a path, as a snapshot in space
-      or a recording in time.
-    - **The straight line** says where its energy goes. It works when what the light meets
-      is much bigger than the wavelength.
-    - **Where the line fails** (openings, tiny objects, focusing), the neighbour rule of the
-      wave equation spreads the field, and the fields from different paths adding up in or
-      out of step decide the result.
-
-    How the field's energy arrives in lumps, one at a time, is the next lesson.
-    """)
-    return
 
 
 if __name__ == "__main__":
