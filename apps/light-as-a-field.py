@@ -313,9 +313,10 @@ def _(mo):
     how far one wave is shifted from the other. The waves are *in phase* when their crests arrive 
     together (0°), and *out of phase* when a crest meets a trough (180°).
 
-    Your eye cannot follow the field's rise and fall; it responds to the **size of
-    the swing**, averaged in time (strictly, to the average of the field squared,
-    which grows as swing²).
+    Your eye cannot follow the field's rise and fall. It responds to the average, 
+    over time, of the field squared. For a steady wave, this is proportional 
+    to the square of the **amplitude**, the largest value the field reaches. 
+    So brightness grows as amplitude squared.
 
     Slide the phase difference between two waves of equal size arriving at one point.
     """)
@@ -483,7 +484,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     The running sum makes its big step around the yellow line. Elsewhere it only
-    wiggles about a level, as each rise is nearly cancelled by the next fall. What
+    oscillates about a level, as each rise is nearly cancelled by the next fall. What
     reaches B is set mainly by crossing points near the stationary path. That is
     Fermat's principle, seen from the field's side.
 
