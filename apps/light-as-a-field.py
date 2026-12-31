@@ -338,7 +338,7 @@ def _(GREEN, MUTED, YELLOW, np, phase_s, plt):
     _fig, (_a1, _a2) = plt.subplots(1, 2, figsize=(9.5, 3.2), gridspec_kw={"width_ratios": [1.6, 1]})
     _a1.plot(_t, _w1, color=MUTED, lw=3, alpha=0.5, label="wave 1")
     _a1.plot(_t, _w2, color=YELLOW, lw=1.8, label="wave 2")
-    _a1.plot(_t, _w1 + _w2, color=GREEN, lw=2.4, label="sum (what the point feels)")
+    _a1.plot(_t, _w1 + _w2, color=GREEN, lw=2.4, label="sum (the total field at the point)")    
     _a1.axhline(0, color=MUTED, lw=0.5)
     _a1.set_ylim(-2.3, 3.0)
     _a1.set_xlabel("time (periods) at one point")
