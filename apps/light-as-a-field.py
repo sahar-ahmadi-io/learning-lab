@@ -84,7 +84,7 @@ def _(mo):
     arrow grows, shrinks and flips direction. Light is not a line, straight or
     wavy. It is this rise and fall of the field, travelling through space.
 
-    A point here is a mathematical point: it has no size. Choosing a point does
+    Note that a point here is a mathematical point: it has no size. Choosing a point does
     not use up any space, just as the temperature at a point in the room does not.
     """)
     return
@@ -189,7 +189,7 @@ def _(mo):
       shows the field at each position. The spacing between repeats is the
       **wavelength**.
     - **As a recording in time.** Stand at one position and watch. The same curve,
-      read against time, shows how the field there rises and falls. The time
+      read against time, shows how the field's value there rises and falls. The time
       between repeats is the **period**.
 
     Move the two sliders and watch the same dot in both graphs.
