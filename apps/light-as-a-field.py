@@ -240,6 +240,9 @@ def _(GREEN, MUTED, YELLOW, np, plt, t_s, x_s):
 @app.cell
 def _(mo):
     mo.md(r"""
+    
+
+    
     **What "travelling" means:** Move the time slider. The pattern in the left graph shifts forward: 
     each value now appears a little further along the path. The dot itself stays in place. 
     At every point the field only rises and falls where it is, and no piece of the field is carried 
