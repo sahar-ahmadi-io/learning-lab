@@ -49,7 +49,7 @@ def _(mo):
 
     <figure style="margin: 1.5rem auto; max-width: 560px;">
       <img src="public/young-fig442.jpg" alt="Thomas Young's drawing of bright and dark bands behind two small openings" style="width: 100%; height: auto; display: block;">
-      <figcaption style="font-size: 0.85em; color: #6b6259; margin-top: 0.5rem;">Thomas Young, <em>A Course of Lectures on Natural Philosophy and the Mechanical Arts</em> (London, 1807), vol. 1, Plate XXX, Fig. 442. Courtesy of The Linda Hall Library of Science, Engineering &amp; Technology (CC BY 4.0). Cropped and rotated by about 2° to level it.</figcaption>
+      <figcaption style="font-size: 0.85em; color: #6b6259; margin-top: 0.5rem;">Thomas Young, <em>A Course of Lectures on Natural Philosophy and the Mechanical Arts</em> (London, 1807), vol. 1, Plate XXX, Fig. 442. Courtesy of The Linda Hall Library of Science, Engineering &amp; Technology (CC BY 4.0).</figcaption>
     </figure>
 
     If light were just independent straight rays, we would expect two bright
