@@ -509,11 +509,14 @@ def _(mo):
     **diffraction**. To explain it, we switch from
     rays to the wave picture of the field.
 
-    In empty space, the field obeys the **wave equation**,
+    In empty space, each component $E$ of the electric field obeys the **wave equation**:
 
+    
     $$
     \frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
     $$
+
+
 
     The symbol $\nabla^2$ (the **Laplacian**) measures how much the field at a point
     differs from the average of its neighbours, in all three directions. So the rule
