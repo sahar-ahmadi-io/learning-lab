@@ -245,26 +245,16 @@ def _(mo):
     At every point the field only rises and falls where it is, and no piece of the field is carried 
     along. What travels is the pattern.
 
-    **Then what is "wave"?** It is not an object. It names how the field behaves: the change at one 
-    point depends on the field at its neighbours, so a change at one place reaches the next place a 
-    moment later, and then the next.
-    Light behaves as a wave because its field obeys the wave equation. In empty space,
-    each of the three components $E$ of the electric field satisfies
+    **Then what is "wave"?** It is not an object. 
+    It names how the field behaves: the change at one point depends on the field at its neighbours, 
+    in such a way that a disturbance does not just fade away but travels, reaching the next place a 
+    moment later, and then the next. Light behaves as a wave because its electric and magnetic fields 
+    obey a rule of this kind. We come back to it in the diffraction section below, where it is written 
+    as the **wave equation**.
 
-    $$
-    \frac{\partial^2 E}{\partial t^2} = c^2\,\nabla^2 E .
-    $$
-
-    James Clerk Maxwell's 1865 theory of electromagnetism leads to this equation, 
-    and the speed it gives matches the measured speed of light. Heinrich Hertz confirmed 
-    the existence of these waves in experiments between 1886 and 1888.
-
-    Take a pattern moving forward along $z$ without changing shape, $E = f(z - vt)$. 
-    The left side gives $v^2 f''$ and the right side gives $c^2 f''$. 
-    They agree only when $v = c$. So the equation allows a pattern to travel, 
-    and in empty space it fixes the speed at $c$. In a transparent material, the equation 
-    has $c/n$ in place of $c$, where $n$ is the refractive index at that wavelength, 
-    so the speed there is $c/n$.
+    James Clerk Maxwell's 1865 theory of electromagnetism showed that electric and magnetic fields 
+    can travel as waves, at a speed close to the measured speed of light, and he concluded that 
+    light is such a wave. Heinrich Hertz confirmed the existence of these waves in experiments more than twenty years later.
     
     
     
