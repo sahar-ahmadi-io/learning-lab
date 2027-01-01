@@ -9,6 +9,6 @@
     "file": "light-as-a-field.py",
     "area": "Optics",
     "title": "Light as a field",
-    "description": "Is light a line, a wave, or something else? Start in a dark room, then see what the field is doing: why an opening spreads light, why Fermat's paths win, and what aberration is."
+    "description": "Light is often drawn as straight rays. In geometric optics this picture is accurate enough to design lenses and mirrors. Some phenomena, however, cannot be explained by straight rays and require a wave description. This page examines what light is in that description."
   }
 ]
