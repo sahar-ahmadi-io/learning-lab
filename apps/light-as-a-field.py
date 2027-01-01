@@ -280,132 +280,29 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Light comes in wave trains
-
-    In an ordinary source, such as a flame or a lamp,
-    an excited atom emits light for a short time,
-    so the atom produces one burst of oscillation. This burst is called a wave train.
+    In an ordinary source, such as a flame or a lamp, an excited atom emits light for a short time, 
+    so the atom produces one burst of oscillation. This burst is called a wave train. 
     Within one train the phase advances steadily in time.
 
-    A source contains many atoms, each emitting on its own,
-    so at a given point in space the field is the sum of many such trains arriving at different times.
-    A different atom, or the same atom emitting again later, produces a train whose phase is unrelated to the first.
+    A source contains many atoms, each emitting on its own, so at a given point in space the field 
+    is the sum of many such trains arriving at different times. A different atom, or the same atom emitting again later, 
+    produces a train whose phase is unrelated to the first.
 
-    Coherence describes how long the phase difference between two fields stays fixed.
-    This matters when two fields overlap and combine:
-    if their phase difference stays fixed, they produce a stable interference pattern;
+    Coherence describes how long the phase difference between two fields stays fixed. This matters when two fields 
+    overlap and combine: if their phase difference stays fixed, they produce a stable interference pattern; 
     if it changes randomly, the pattern shifts too fast to observe and the visible contrast decreases.
 
-    This does not mean that two overlapping fields must arrive in the same phase.
-    Their phase difference determines whether they reinforce or cancel;
-    coherence means that this difference stays fixed long enough to produce a consistent result.
-    The characteristic time over which the phase difference stays fixed is called the coherence time, $\tau_c$.
-    The distance that light travels during $\tau_c$ is called the coherence length:
+    This does not mean that two overlapping fields must arrive in the same phase. Their phase difference 
+    determines whether they reinforce or cancel; coherence means that this difference stays fixed long 
+    enough to produce a consistent result. The characteristic time over which the phase difference stays 
+    fixed is called the coherence time, $\tau_c$. The distance that light travels during $\tau_c$ is 
+    called the coherence length:
 
     $$L_c \approx c \, \tau_c$$
 
+   
     
     """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ## When two waves meet
-
-    When light from two paths arrives at the same point, the fields **add** at that point.
-    What the sum looks like depends on the *phase difference*:
-    how far one wave is shifted from the other.
-
-    Your eye cannot follow the field's rise and fall. The light oscillates about
-    $10^{14}$ to $10^{15}$ times per second, far faster than any eye or detector responds.
-    What they record is the average, over time, of the field squared.
-
-    In a travelling electromagnetic wave, the electric and magnetic fields are proportional to each other, and the energy flow depends on their product:
-
-    $$\text{Energy flow} \propto E \times B$$
-
-    Since the field oscillates continuously, we use the average of its square over time. For a sinusoidal wave, this average is proportional to the square of its amplitude, $E_0$, the largest value the field reaches:
-    
-    $$I \propto E_0^2$$
-
-    Thus, light intensity is proportional to the square of the electric-field amplitude.
-
-    Use the slider to set the phase difference between two waves of equal amplitude arriving at one point. 
-    
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    phase_s = mo.ui.slider(0, 360, step=5, value=0, label="phase difference (degrees)", show_value=True)
-    phase_s
-    return (phase_s,)
-
-
-@app.cell
-def _(GREEN, MUTED, YELLOW, np, phase_s, plt):
-    _t = np.linspace(0, 3, 600)
-    _phi = np.deg2rad(phase_s.value)
-    _w1 = np.cos(2 * np.pi * _t)
-    _w2 = np.cos(2 * np.pi * _t - _phi)
-    _fig, (_a1, _a2) = plt.subplots(1, 2, figsize=(9.5, 3.2), gridspec_kw={"width_ratios": [1.6, 1]})
-    _a1.plot(_t, _w1, color=MUTED, lw=3, alpha=0.5, label="wave 1")
-    _a1.plot(_t, _w2, color=YELLOW, lw=1.8, label="wave 2")
-    _a1.plot(_t, _w1 + _w2, color=GREEN, lw=2.4, label="sum (the total field at the point)")    
-    _a1.axhline(0, color=MUTED, lw=0.5)
-    _a1.set_ylim(-2.3, 3.0)
-    _a1.set_xlabel("time (periods) at one point")
-    _a1.set_ylabel("field value")
-    _a1.legend(frameon=False, loc="upper center", fontsize=8, ncol=3)
-
-    _ph = np.linspace(0, 360, 361)
-    _b = np.cos(np.deg2rad(_ph) / 2) ** 2
-    _a2.plot(_ph, _b, color=GREEN, lw=2)
-    _a2.plot([phase_s.value], [np.cos(_phi / 2) ** 2], "o", color=YELLOW, mec=GREEN, ms=10)
-    _a2.set_xticks([0, 90, 180, 270, 360])
-    _a2.set_xlabel("phase difference (degrees)")
-    _a2.set_ylabel("relative brightness (1 = in phase)")
-    _fig.tight_layout()
-    plt.close(_fig)
-    _fig
-    return
-
-
-@app.cell
-def _(mo):
-    n_s = mo.ui.slider(2, 50, step=1, value=10, label="number of waves N", show_value=True)
-    mo.vstack([
-        mo.md(r"""
-        Real sources give many waves with unrelated phases. How bright is the
-        sum of $N$ waves of equal size?
-        """),
-        n_s,
-    ])
-    return (n_s,)
-
-
-@app.cell
-def _(mo, n_s, np):
-    _N = n_s.value
-    _rng = np.random.default_rng(1)
-    _ph = _rng.uniform(0, 2 * np.pi, size=(4000, _N))
-    _rand = float(np.mean(np.abs(np.exp(1j * _ph).sum(axis=1)) ** 2))
-    mo.md(
-        f"""
-        - all {_N} waves **in phase**: brightness $N^2$ = **{_N ** 2}**
-        - all {_N} with **random phases**: brightness about $N$ = **{_rand:.1f}**
-          (averaged over 4000 random draws)
-
-          
-        With random phases, the brightness of each wave adds. With all waves in phase, 
-        their *fields* add first and the sum is then squared, so the brightness at that 
-        point is $N^2$ instead of $N$.
-
-        """
-    )
     return
 
 
