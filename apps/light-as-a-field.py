@@ -282,25 +282,28 @@ def _(mo):
     mo.md(r"""
     ## Light comes in wave trains
 
-    Take one point in space and watch the field there. 
-    In an ordinary source, such as a flame or a lamp, an excited atom emits light for a short time. 
-    The time scale is $\tau$, how long the atom stays excited, and the emission fades out over about that time. 
-    So the atom produces a burst of oscillation lasting about $\tau$. A source contains many atoms, 
-    each emitting on its own, so the field at the point is the sum of many such bursts.
+    In an ordinary source, such as a flame or a lamp,
+    an excited atom emits light for a short time,
+    so the atom produces one burst of oscillation. This burst is called a wave train.
+    Within one train the phase advances steadily in time.
 
-    A burst moves away from the source at speed $c$, so it covers a length
-    $$L \approx c\,\tau .$$
-    This piece of wave is called a wave train. Within one train the phase advances steadily along the path. 
-    A different atom, or the same atom emitting again later, produces a train whose phase is unrelated to the first. 
-    $L$ is called the coherence length.
+    A source contains many atoms, each emitting on its own,
+    so at a given point in space the field is the sum of many such trains arriving at different times.
+    A different atom, or the same atom emitting again later, produces a train whose phase is unrelated to the first.
 
-    This limits interference. If light is split into two paths and brought together again, clear fringes appear only 
-    when the two path lengths differ by less than about $L$. With a larger difference, one train meets a different 
-    train, and the fringes fade.
+    Coherence describes how long the phase difference between two fields stays fixed.
+    This matters when two fields overlap and combine:
+    if their phase difference stays fixed, they produce a stable interference pattern;
+    if it changes randomly, the pattern shifts too fast to observe and the visible contrast decreases.
 
-    Sunlight has a very short coherence length. Here it is set by the broad range of wavelengths the light contains, 
-    not by how long one atom emits. As a result, its phase stays predictable for only about a femtosecond, 
-    a coherence length of less than a micrometre ([Ricketti et al., 2022](https://doi.org/10.1038/s41598-022-08693-0)).
+    This does not mean that two overlapping fields must arrive in the same phase.
+    Their phase difference determines whether they reinforce or cancel;
+    coherence means that this difference stays fixed long enough to produce a consistent result.
+    The characteristic time over which the phase difference stays fixed is called the coherence time, $\tau_c$.
+    The distance that light travels during $\tau_c$ is called the coherence length:
+
+    $$L_c \approx c \, \tau_c$$
+
     
     """)
     return
