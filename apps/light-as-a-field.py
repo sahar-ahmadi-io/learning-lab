@@ -314,17 +314,26 @@ def _(mo):
     mo.md(r"""
     ## When two waves meet
 
-    When light from two places arrives at the same point, the fields **add**, point 
-    by point, only where they overlap. What the sum looks like depends on the *phase difference*:
-    how far one wave is shifted from the other. The waves are *in phase* when their crests arrive 
-    together (0°), and *out of phase* when a crest meets a trough (180°).
+    When light from two paths arrives at the same point, the fields **add** at that point.
+    What the sum looks like depends on the *phase difference*:
+    how far one wave is shifted from the other.
 
-    Your eye cannot follow the field's rise and fall. It responds to the average, 
-    over time, of the field squared. For a steady wave, this is proportional 
-    to the square of the **amplitude**, the largest value the field reaches. 
-    So brightness grows as amplitude squared.
+    Your eye cannot follow the field's rise and fall. The light oscillates about
+    $10^{14}$ to $10^{15}$ times per second, far faster than any eye or detector responds.
+    What they record is the average, over time, of the field squared.
 
-    Slide the phase difference between two waves of equal size arriving at one point.
+    In a travelling electromagnetic wave, the electric and magnetic fields are proportional to each other, and the energy flow depends on their product:
+
+    $$\text{Energy flow} \propto E \times B$$
+
+    Since the field oscillates continuously, we use the average of its square over time. For a sinusoidal wave, this average is proportional to the square of its amplitude, $E_0$, the largest value the field reaches:
+    
+    $$I \propto E_0^2$$
+
+    Thus, light intensity is proportional to the square of the electric-field amplitude.
+
+    Use the slider to set the phase difference between two waves of equal amplitude arriving at one point. 
+    
     """)
     return
 
