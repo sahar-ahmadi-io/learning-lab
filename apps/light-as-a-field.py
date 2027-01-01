@@ -280,6 +280,9 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
+
+    ## Light comes in wave trains
+
     In an ordinary source, such as a flame or a lamp, an excited atom emits light for a short time, 
     so the atom produces one burst of oscillation. This burst is called a wave train. 
     Within one train the phase advances steadily in time.
