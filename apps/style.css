@@ -2,6 +2,16 @@
   --background: #f3f7fb;
 }
 
-input[type="range"] {
-    accent-color: #a84e0a;
+
+[data-testid="thumb"] {
+    border-color: #a84e0a !important;
+}
+
+[data-testid="thumb"]:hover,
+[data-testid="thumb"]:focus {
+    background-color: #a84e0a !important;
+}
+
+[data-orientation="horizontal"] > [data-orientation="horizontal"] > [data-orientation="horizontal"] {
+    background-color: #a84e0a !important;
 }
