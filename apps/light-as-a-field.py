@@ -303,7 +303,12 @@ def _(mo):
 
     $$L_c \approx c \, \tau_c$$
 
-   
+
+    A laser works differently. Light already present induces excited atoms to emit in step with it, 
+    a process called stimulated emission. Each new emission has the same frequency, direction and 
+    phase as the light that triggered it, so it adds to the wave already there. In a continuous-wave laser, 
+    the light is therefore one long, nearly continuous wave rather than separate trains. Its phase stays steady 
+    over much longer times than a lamp's trains do, so laser light has a long coherence time and a long coherence length.
     
     """)
     return
